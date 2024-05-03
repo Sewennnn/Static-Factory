@@ -1,4 +1,4 @@
-package game;
+package game.grounds.normal_grounds;
 
 import edu.monash.fit2099.engine.positions.Ground;
 
@@ -11,6 +11,10 @@ import edu.monash.fit2099.engine.positions.Ground;
  */
 public class Dirt extends Ground {
 
+    /**
+     * Constructor for Dirt class.
+     * Creates a dirt tile with the '.' character.
+     */
     public Dirt() {
         super('.');
     }
