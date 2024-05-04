@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.enemies.AlienBug;
 import game.enemies.HuntsmanSpider;
 import game.grounds.normal_grounds.Dirt;
 import game.grounds.normal_grounds.Floor;
@@ -15,6 +16,9 @@ import game.grounds.normal_grounds.Wall;
 import game.grounds.spawner_grounds.CraterAlienBug;
 import game.grounds.spawner_grounds.CraterSpider;
 import game.grounds.spawner_grounds.CraterSusAstro;
+import game.items.LargeBolt;
+import game.items.MetalPipe;
+import game.items.fruits.OldInheritreeFruit;
 
 /**
  * The main class to start the game.
@@ -66,13 +70,17 @@ public class Application {
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
 
-        CraterSpider craterSpider = new CraterSpider();
-        gameMap.at(3,4).setGround(craterSpider);
-        CraterAlienBug craterAlienBug = new CraterAlienBug();
-        gameMap.at(8,1).setGround(craterAlienBug);
-        CraterSusAstro craterSusAstro = new CraterSusAstro();
-        gameMap.at(4,6).setGround(craterSusAstro);
+//        CraterSpider craterSpider = new CraterSpider();
+//        gameMap.at(3,4).setGround(craterSpider);
+//        CraterAlienBug craterAlienBug = new CraterAlienBug();
+//        gameMap.at(8,1).setGround(craterAlienBug);
+//        CraterSusAstro craterSusAstro = new CraterSusAstro();
+//        gameMap.at(4,6).setGround(craterSusAstro);
 
+        gameMap.at(15,7).addActor(new AlienBug());
+        gameMap.at(15,7).addItem(new MetalPipe());
+        gameMap.at(15,7).addItem(new OldInheritreeFruit());
+        gameMap.at(15,7).addItem(new LargeBolt());
         world.run();
     }
 }
