@@ -12,9 +12,14 @@ import game.actions.ConsummableAction;
  * Created by:
  * @author
  */
-public abstract class Fruit extends Item implements Consummable{
+public abstract class Edible extends Item implements Consummable{
 
     private int healRate;
+
+    public int getHealRate() {
+        return healRate;
+    }
+
     /***
      * Constructor for creating a fruit item.
      *  @param name the name of this Item
@@ -22,7 +27,7 @@ public abstract class Fruit extends Item implements Consummable{
      * @param portable true if and only if the Item can be picked up
      * @param healRate the amount of hit points the fruit restores when consumed
      */
-    public Fruit(String name, char displayChar, boolean portable, int healRate) {
+    public Edible(String name, char displayChar, boolean portable, int healRate) {
         super(name, displayChar, portable);
         this.healRate = healRate;
 

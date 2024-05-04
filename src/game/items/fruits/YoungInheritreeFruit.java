@@ -5,7 +5,7 @@ package game.items.fruits;
  * Created by:
  * @author
  */
-public class YoungInheritreeFruit extends Fruit {
+public class YoungInheritreeFruit extends Edible {
 
     /**
      * Constructor to create a young Inheritree fruit.
@@ -13,9 +13,5 @@ public class YoungInheritreeFruit extends Fruit {
     public YoungInheritreeFruit() {
         super("Young Inheritree Fruit", 'o', true, 1);
     }
-
-
-
-
 
 }

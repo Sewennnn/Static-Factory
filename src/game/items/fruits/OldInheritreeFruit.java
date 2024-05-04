@@ -5,7 +5,7 @@ package game.items.fruits;
  * Created by:
  * @author Choong Yu Xin
  */
-public class OldInheritreeFruit extends Fruit {
+public class OldInheritreeFruit extends Edible {
 
 
     /**
