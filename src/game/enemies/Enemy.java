@@ -19,7 +19,7 @@ import java.util.Map;
  * Abstract class representing an enemy actor in the game. Enemy actors have behaviors
  * and capabilities that distinguish them from other actors.
  * Created by
- * @author
+ * @author Choong Yu Xin
  */
 public abstract class Enemy extends Actor {
 
