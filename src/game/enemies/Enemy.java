@@ -23,7 +23,7 @@ import java.util.Map;
  */
 public abstract class Enemy extends Actor {
 
-    private Map<Integer, Behaviour> behaviours = new HashMap<>();
+    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
 
 
     /**
@@ -34,8 +34,6 @@ public abstract class Enemy extends Actor {
      */
     public Enemy(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.behaviours.put(999, new WanderBehaviour());
-        this.behaviours.put(0, new AttackBehaviour());
         addCapability(Status.ENEMY);
     }
 
