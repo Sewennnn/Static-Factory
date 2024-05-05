@@ -23,15 +23,17 @@ public class Puddle extends Ground implements Consummable {
      * Creates a puddle tile with the '~' character.
      */
     private int healRate = 1;
+    private String name;
 
     public Puddle() {
         super('~');
+        this.name = "A random puddle of water";
     }
 
     @Override
     public String isConsummable(Actor actor) {
         actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, healRate);
-        return "Player drinks from a random " + this + " of water.." + actor + " feels invigorated.";
+        return "Player drinks from " + name + ".." + actor + " feels invigorated.";
     }
 
     /**
@@ -47,5 +49,10 @@ public class Puddle extends Ground implements Consummable {
             actionList.add(new ConsummableAction(this));
         }
         return actionList;
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 }
