@@ -1,12 +1,10 @@
 package game.enemies;
 
-import edu.monash.fit2099.demo.mars.behaviours.FollowBehaviour;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.Ability;
-import game.behaviours.DropBehaviour;
+import game.behaviours.FollowBehaviour;
 import game.behaviours.PickupBehaviour;
 
 import java.util.List;
@@ -21,7 +19,7 @@ public class AlienBug extends Enemy{
         super("Feature-" + generateRandomInt(100, 1000), 'a', 2);
         this.addCapability(Ability.ENTER_SPACESHIP);
         super.behaviours.put(1, new PickupBehaviour());
-//        super.behaviours.put(2, new FollowBehaviour());
+        super.behaviours.put(2, new FollowBehaviour());
     }
 
     @Override
