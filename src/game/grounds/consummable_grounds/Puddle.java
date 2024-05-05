@@ -7,7 +7,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ConsummableAction;
-import game.items.fruits.Consummable;
+import game.items.foods.Consummable;
 
 /**
  * Class that represents a puddle on the map.

@@ -1,4 +1,4 @@
-package game.items.fruits;
+package game.items.foods;
 
 /**
  * Class to create a young fruit from the YoungInheritree.
