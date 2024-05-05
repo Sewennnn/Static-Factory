@@ -17,7 +17,9 @@ public class PickUpBehaviour implements Behaviour {
         Location actorLocation = map.locationOf(actor);
         List<Item> groundItems = actorLocation.getItems();
         int itemCount = groundItems.size();
-        if (itemCount >= 1){
+        if (itemCount == 1) {
+            return new PickUpAction(groundItems.get(0));
+        } else if (itemCount >= 1){
             return new PickUpAction(groundItems.get(Utility.generateRandomInt(0, itemCount-1)));
         }
         return null;
