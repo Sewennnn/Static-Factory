@@ -1,10 +1,9 @@
-package game.items.scraps;
+package game.items.fruits;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import game.Utility;
-import game.items.fruits.Edible;
 
 public class pickles extends Edible {
     public pickles() {
@@ -18,11 +17,11 @@ public class pickles extends Edible {
         if (!isExpired){
             owner.removeItemFromInventory(this);
             owner.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, getHealRate());
-            return "Player eats " + this + "and gains " + getHealRate() + " hp";
+            return "Player consumes " + this + "and gains " + getHealRate() + " hp";
         } else {
             owner.removeItemFromInventory(this);
             owner.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.DECREASE, getHealRate());
-            return "Player eats " + this + "and loses " + getHealRate() + " hp";
+            return "Player consumes an expired " + this + "." + owner + " feels sick.";
         }
     }
 }
