@@ -7,5 +7,5 @@ package game;
  * @author Riordan D. Alfredo
  */
 public enum Status {
-    HOSTILE_TO_ENEMY, ENEMY
+    HOSTILE_TO_ENEMY, ENEMY, FOLLOWABLE
 }
