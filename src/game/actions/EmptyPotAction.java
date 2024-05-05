@@ -13,8 +13,9 @@ public class EmptyPotAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
+        actor.removeItemFromInventory(item);
         actor.addBalance(10);
-        return actor + " empties out " + this + "and gains 10 credits. The rest are withheld as tax by the factory.";
+        return actor + " empties out " + item.toString() + " and gains 10 credits. The rest are withheld as tax by the factory.";
     }
 
     /**
@@ -25,7 +26,7 @@ public class EmptyPotAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return "Player consumes " + this;
+        return "Player consumes " + item.toString();
     }
 
 
