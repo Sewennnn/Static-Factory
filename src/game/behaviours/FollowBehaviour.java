@@ -22,7 +22,7 @@ public class FollowBehaviour implements Behaviour {
             Location destination = exit.getDestination();
             if (destination.containsAnActor()) {
                 Actor exitActor = destination.getActor();
-                if (exitActor != null && exitActor.hasCapability(Status.FOLLOWABLE)) {
+                if (exitActor.hasCapability(Status.FOLLOWABLE)) {
                     target = exitActor;
                 }
             }
@@ -34,11 +34,11 @@ public class FollowBehaviour implements Behaviour {
 
         Location targetLoc = map.locationOf(target);
         int currentDistance = distance(actorLoc, targetLoc);
-        for (Exit exit: actorLoc.getExits()){
+        for (Exit exit: targetLoc.getExits()){
             Location destination = exit.getDestination();
-            if (destination.canActorEnter(actor)){
+            if (destination.canActorEnter(target)){
                 int newDistance = distance(destination, targetLoc);
-                if (newDistance < currentDistance){
+                if (newDistance <= currentDistance){
                     return new MoveActorAction(destination, exit.getName());
                 }
             }
