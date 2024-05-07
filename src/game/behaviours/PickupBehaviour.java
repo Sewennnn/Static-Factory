@@ -21,5 +21,3 @@ public class PickUpBehaviour implements Behaviour {
         return null;
     }
 }
-
-
