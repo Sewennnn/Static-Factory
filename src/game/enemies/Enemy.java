@@ -14,6 +14,7 @@ import game.behaviours.WanderBehaviour;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * Abstract class representing an enemy actor in the game. Enemy actors have behaviors
@@ -23,7 +24,7 @@ import java.util.Map;
  */
 public abstract class Enemy extends Actor {
 
-    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
+    protected Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
 
     /**
