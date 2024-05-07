@@ -5,7 +5,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Ability;
 import game.behaviours.FollowBehaviour;
-import game.behaviours.PickupBehaviour;
+import game.behaviours.PickUpBehaviour;
 
 import java.util.List;
 
@@ -18,7 +18,7 @@ public class AlienBug extends Enemy{
     public AlienBug() {
         super("Feature-" + generateRandomInt(100, 1000), 'a', 2);
         this.addCapability(Ability.ENTER_SPACESHIP);
-        super.behaviours.put(1, new PickupBehaviour());
+        super.behaviours.put(1, new PickUpBehaviour());
         super.behaviours.put(2, new FollowBehaviour());
     }
 
