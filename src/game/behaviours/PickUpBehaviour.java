@@ -13,14 +13,10 @@ import java.util.List;
 
 public class PickUpBehaviour implements Behaviour {
     @Override
-    public Action getAction(Actor actor, GameMap map){
-        Location actorLocation = map.locationOf(actor);
-        List<Item> groundItems = actorLocation.getItems();
-        int itemCount = groundItems.size();
-        if (itemCount == 1) {
-            return new PickUpAction(groundItems.get(0));
-        } else if (itemCount >= 1){
-            return new PickUpAction(groundItems.get(Utility.generateRandomInt(0, itemCount-1)));
+    public Action getAction(Actor actor, GameMap map) {
+        if (!map.locationOf(actor).getItems().isEmpty()) {
+            Item item = map.locationOf(actor).getItems().get(0);
+            return new PickUpAction(item);
         }
         return null;
     }
