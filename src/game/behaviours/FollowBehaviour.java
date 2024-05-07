@@ -11,9 +11,9 @@ import game.Status;
 import game.actions.AttackAction;
 
 public class FollowBehaviour implements Behaviour {
+    Actor target;
     @Override
     public Action getAction(Actor actor, GameMap map) {
-        Actor target = null;
         for (Exit exit: map.locationOf(actor).getExits()){
             Location currentExit = exit.getDestination();
             if (currentExit.containsAnActor()){
