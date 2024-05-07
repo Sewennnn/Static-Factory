@@ -14,6 +14,7 @@ import game.behaviours.WanderBehaviour;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * Abstract class representing an enemy actor in the game. Enemy actors have behaviors

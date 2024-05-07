@@ -12,9 +12,6 @@ import java.util.List;
 import static game.Utility.generateRandomInt;
 
 public class AlienBug extends Enemy{
-
-
-
     public AlienBug() {
         super("Feature-" + generateRandomInt(100, 1000), 'a', 2);
         this.addCapability(Ability.ENTER_SPACESHIP);

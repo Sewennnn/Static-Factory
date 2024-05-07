@@ -36,6 +36,7 @@ public class Application {
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
                 new Wall(), new Floor(), new Puddle());
 
+        MetalSheet metalSheet = new MetalSheet();
         List<String> map = Arrays.asList(
                 "...~~~~.........~~~...........",
                 "...~~~~.......................",
@@ -65,7 +66,7 @@ public class Application {
             }
         }
 
-        gameMap.at(7, 9).addActor(new HuntsmanSpider());
+//        gameMap.at(7, 9).addActor(new HuntsmanSpider());
 
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
