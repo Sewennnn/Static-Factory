@@ -15,6 +15,7 @@ import game.grounds.normal_grounds.Wall;
 import game.grounds.spawner_grounds.CraterAlienBug;
 import game.grounds.spawner_grounds.CraterSpider;
 import game.grounds.spawner_grounds.CraterSusAstro;
+import game.items.MetalSheet;
 
 /**
  * The main class to start the game.
@@ -32,6 +33,7 @@ public class Application {
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
                 new Wall(), new Floor(), new Puddle());
 
+        MetalSheet metalSheet = new MetalSheet();
         List<String> map = Arrays.asList(
                         "...~~~~.........~~~...........",
                         "...~~~~.......................",
@@ -61,17 +63,24 @@ public class Application {
             }
         }
 
-        gameMap.at(7, 9).addActor(new HuntsmanSpider());
+//        gameMap.at(7, 9).addActor(new HuntsmanSpider());
 
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
 
         CraterSpider craterSpider = new CraterSpider();
-        gameMap.at(3,4).setGround(craterSpider);
+//        gameMap.at(3,4).setGround(craterSpider);
         CraterAlienBug craterAlienBug = new CraterAlienBug();
         gameMap.at(8,1).setGround(craterAlienBug);
         CraterSusAstro craterSusAstro = new CraterSusAstro();
-        gameMap.at(4,6).setGround(craterSusAstro);
+//        gameMap.at(4,6).setGround(craterSusAstro);
+        gameMap.at(8,0).addItem(metalSheet);
+        gameMap.at(7,6).addItem(metalSheet);
+        gameMap.at(8,5).addItem(metalSheet);
+        gameMap.at(8,3).addItem(metalSheet);
+
+
+
 
         world.run();
     }
