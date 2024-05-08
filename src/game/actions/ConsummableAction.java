@@ -3,7 +3,7 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.fruits.Consummable;
+import game.items.foods.Consummable;
 
 /**
  * ConsummableAction class represents a consume action on eatables.

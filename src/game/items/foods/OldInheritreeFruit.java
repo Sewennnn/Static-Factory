@@ -1,11 +1,11 @@
-package game.items.fruits;
+package game.items.foods;
 
 /**
  * Class to create an old fruit from the YoungInheritree.
  * Created by:
  * @author Choong Yu Xin
  */
-public class OldInheritreeFruit extends Fruit {
+public class OldInheritreeFruit extends Edible {
 
 
     /**
