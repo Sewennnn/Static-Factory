@@ -6,11 +6,11 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import game.actions.ConsummableAction;
+import game.Utility;
 
 import java.util.Random;
 
 public class Pickles extends Item implements Consummable {
-    private static final Random random = new Random();
     private final int HEALRATE = 1;
     public Pickles() {
         super("Jar of Pickles", 'n', true);
@@ -19,8 +19,8 @@ public class Pickles extends Item implements Consummable {
     @Override
     public String isConsummable(Actor owner) {
         // 50% chance of being expired
-        boolean isExpired = random.nextDouble() < 0.5;
-        if (!isExpired){
+        int isExpired = Utility.generateRandomInt(0, 101);
+        if (isExpired < 50){
             owner.removeItemFromInventory(this);
             owner.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, HEALRATE);
             return "Player consumes " + this + " and gains " + HEALRATE + " hp";
