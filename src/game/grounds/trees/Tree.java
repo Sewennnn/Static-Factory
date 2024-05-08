@@ -1,5 +1,6 @@
 package game.grounds.trees;
 
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
@@ -15,7 +16,7 @@ import java.util.List;
  */
 public abstract class Tree extends Ground {
     private int age ;
-    private Edible fruit;
+    private Item fruit;
     private int dropFruitRate;
 
 
@@ -27,7 +28,7 @@ public abstract class Tree extends Ground {
      * @param fruit          The type of fruit produced by the tree
      * @param dropFruitRate  The rate at which the tree drops fruits
      */
-    public Tree(char character, Edible fruit, int dropFruitRate) {
+    public Tree(char character, Item fruit, int dropFruitRate) {
         super(character);
         this.age = 0;
         this.dropFruitRate = dropFruitRate;

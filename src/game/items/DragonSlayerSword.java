@@ -10,8 +10,8 @@ import static game.Utility.generateRandomInt;
 
 public class DragonSlayerSword extends WeaponItem implements PrintableItem{
 
-    private static final int ERRORRATE = 50;
-    private static final int CREDIT = 100;
+    private final int ERRORRATE = 50;
+    private final int CREDIT = 100;
     private boolean printSuccessful;
 
     public DragonSlayerSword() {

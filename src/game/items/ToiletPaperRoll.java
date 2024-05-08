@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.items.Item;
 import static game.Utility.generateRandomInt;
 
 public class ToiletPaperRoll extends Item implements PrintableItem{
-    private static final int ERRORRATE = 75;
+    private final int ERRORRATE = 75;
     private int CREDIT = 5;
     private boolean printSuccessful;
 
