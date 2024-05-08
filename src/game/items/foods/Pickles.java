@@ -3,6 +3,7 @@ package game.items.foods;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import game.Utility;
 
 import java.util.Random;
 
@@ -14,9 +15,9 @@ public class Pickles extends Edible {
 
     @Override
     public String isConsummable(Actor owner) {
+        int isExpired = Utility.generateRandomInt(0, 101);
         // 50% chance of being expired
-        boolean isExpired = random.nextDouble() < 0.5;
-        if (!isExpired){
+        if (isExpired < 50){
             owner.removeItemFromInventory(this);
             owner.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, getHealRate());
             return "Player consumes " + this + " and gains " + getHealRate() + " hp";
