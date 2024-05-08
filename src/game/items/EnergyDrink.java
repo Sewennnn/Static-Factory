@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import game.actions.ConsummableAction;
 import game.items.foods.Consummable;
-import game.items.foods.Edible;
+
 
 import static game.Utility.generateRandomInt;
 
