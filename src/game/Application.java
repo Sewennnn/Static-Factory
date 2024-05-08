@@ -4,15 +4,21 @@ import java.util.Arrays;
 import java.util.List;
 
 import edu.monash.fit2099.engine.displays.Display;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.enemies.AlienBug;
+import game.enemies.HuntsmanSpider;
 import game.grounds.normal_grounds.Dirt;
 import game.grounds.normal_grounds.Floor;
-import game.grounds.consummable_grounds.Puddle;
+import game.grounds.normal_grounds.Puddle;
 import game.grounds.normal_grounds.Wall;
-import game.items.Gold;
+import game.grounds.spawner_grounds.CraterAlienBug;
+import game.grounds.spawner_grounds.CraterSpider;
+import game.grounds.spawner_grounds.CraterSusAstro;
+import game.items.LargeBolt;
+import game.items.MetalPipe;
+import game.items.fruits.OldInheritreeFruit;
 
 /**
  * The main class to start the game.
@@ -30,22 +36,23 @@ public class Application {
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
                 new Wall(), new Floor(), new Puddle());
 
+        MetalSheet metalSheet = new MetalSheet();
         List<String> map = Arrays.asList(
-                        "...~~~~.........~~~...........",
-                        "...~~~~.......................",
-                        "...~~~........................",
-                        "..............................",
-                        ".............#####............",
-                        ".............#___#...........~",
-                        ".............#___#..........~~",
-                        ".............##_##.........~~~",
-                        ".................~~........~~~",
-                        "................~~~~.......~~~",
-                        ".............~~~~~~~........~~",
-                        "......~.....~~~~~~~~.........~",
-                        ".....~~~...~~~~~~~~~..........",
-                        ".....~~~~~~~~~~~~~~~~........~",
-                        ".....~~~~~~~~~~~~~~~~~~~....~~");
+                "...~~~~.........~~~...........",
+                "...~~~~.......................",
+                "...~~~........................",
+                "..............................",
+                ".............#####............",
+                ".............#___#...........~",
+                ".............#___#..........~~",
+                ".............##_##.........~~~",
+                ".................~~........~~~",
+                "................~~~~.......~~~",
+                ".............~~~~~~~........~~",
+                "......~.....~~~~~~~~.........~",
+                ".....~~~...~~~~~~~~~..........",
+                ".....~~~~~~~~~~~~~~~~........~",
+                ".....~~~~~~~~~~~~~~~~~~~....~~");
 
         GameMap gameMap = new GameMap(groundFactory, map);
         world.addGameMap(gameMap);
@@ -61,18 +68,6 @@ public class Application {
 
 //        gameMap.at(7, 9).addActor(new HuntsmanSpider());
 
-//        Item pickles = new Pickles();
-//        gameMap.at(8,8).addItem(pickles);
-//        gameMap.at(3,4).addItem(pickles);
-//        gameMap.at(6,4).addItem(pickles);
-//        gameMap.at(3,9).addItem(pickles);
-
-        Item gold = new Gold();
-        gameMap.at(8,8).addItem(gold);
-        gameMap.at(3,4).addItem(gold);
-        gameMap.at(6,4).addItem(gold);
-        gameMap.at(3,9).addItem(gold);
-
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
 
@@ -83,6 +78,10 @@ public class Application {
 //        CraterSusAstro craterSusAstro = new CraterSusAstro();
 //        gameMap.at(4,6).setGround(craterSusAstro);
 
+        gameMap.at(15,7).addActor(new AlienBug());
+        gameMap.at(15,7).addItem(new MetalPipe());
+        gameMap.at(15,7).addItem(new OldInheritreeFruit());
+        gameMap.at(15,7).addItem(new LargeBolt());
         world.run();
     }
 }
