@@ -19,7 +19,7 @@ public class PickUpBehaviour implements Behaviour {
         int itemCount = groundItems.size();
         if (itemCount == 1) {
             return new PickUpAction(groundItems.get(0));
-        } else if (itemCount >= 1){
+        } else if (itemCount > 1){
             return new PickUpAction(groundItems.get(Utility.generateRandomInt(0, itemCount-1)));
         }
         return null;
