@@ -7,18 +7,12 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.enemies.AlienBug;
 import game.enemies.HuntsmanSpider;
 import game.grounds.normal_grounds.Dirt;
 import game.grounds.normal_grounds.Floor;
 import game.grounds.consummable_grounds.Puddle;
 import game.grounds.normal_grounds.Wall;
-import game.grounds.spawner_grounds.CraterAlienBug;
-import game.grounds.spawner_grounds.CraterSpider;
-import game.grounds.spawner_grounds.CraterSusAstro;
-import game.items.*;
-import game.items.foods.OldInheritreeFruit;
-import game.items.foods.Pickles;
+import game.items.foods.Gold;
 
 /**
  * The main class to start the game.
