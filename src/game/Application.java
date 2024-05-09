@@ -18,6 +18,7 @@ import game.grounds.spawner_grounds.CraterSpider;
 import game.grounds.spawner_grounds.CraterSusAstro;
 import game.items.*;
 import game.items.foods.OldInheritreeFruit;
+import game.items.foods.Pickles;
 
 /**
  * The main class to start the game.
@@ -69,27 +70,33 @@ public class Application {
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
 
-        CraterSpider craterSpider = new CraterSpider();
-        gameMap.at(3,4).setGround(craterSpider);
-        CraterAlienBug craterAlienBug = new CraterAlienBug();
-        gameMap.at(8,1).setGround(craterAlienBug);
-        CraterSusAstro craterSusAstro = new CraterSusAstro();
-        gameMap.at(4,6).setGround(craterSusAstro);
+//        gameMap.at(15,7).addItem(new Pickles());
+//        gameMap.at(6,7).addItem(new Pickles());
+//        gameMap.at(4,3).addItem(new Pickles());
 
-        gameMap.at(15,7).addActor(new AlienBug());
-        gameMap.at(15,7).addItem(new MetalPipe());
-        gameMap.at(15,7).addItem(new OldInheritreeFruit());
-        gameMap.at(15,7).addItem(new LargeBolt());
-        EnergyDrink drink = new EnergyDrink();
-        gameMap.at(16,5).addItem(drink);
+        gameMap.at(4,3).addItem(new Gold());
 
-        DragonSlayerSword sword = new DragonSlayerSword();
-        gameMap.at(16,5).addItem(sword);
+//        CraterSpider craterSpider = new CraterSpider();
+//        gameMap.at(3,4).setGround(craterSpider);
+//        CraterAlienBug craterAlienBug = new CraterAlienBug();
+//        gameMap.at(8,1).setGround(craterAlienBug);
+//        CraterSusAstro craterSusAstro = new CraterSusAstro();
+//        gameMap.at(4,6).setGround(craterSusAstro);
+//
+//        gameMap.at(15,7).addActor(new AlienBug());
+//        gameMap.at(15,7).addItem(new MetalPipe());
+//        gameMap.at(15,7).addItem(new OldInheritreeFruit());
+//        gameMap.at(15,7).addItem(new LargeBolt());
+//        EnergyDrink drink = new EnergyDrink();
+//        gameMap.at(16,5).addItem(drink);
+//
+//        DragonSlayerSword sword = new DragonSlayerSword();
+//        gameMap.at(16,5).addItem(sword);
+//
+//        ComputerTerminal comp = new ComputerTerminal();
+//        gameMap.at(15,5).setGround(comp);
 
-        ComputerTerminal comp = new ComputerTerminal();
-        gameMap.at(15,5).setGround(comp);
-
-        player.addBalance(77777777);
+        player.addBalance(0);
 
         world.run();
     }
