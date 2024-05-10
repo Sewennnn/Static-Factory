@@ -47,6 +47,6 @@ public class ConsummableAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return "Player eats " + consummable;
+        return "Player consumes " + consummable;
     }
 }

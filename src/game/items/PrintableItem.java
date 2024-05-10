@@ -8,5 +8,5 @@ public interface PrintableItem {
     int creditTaken();
     boolean getPrintSuccessful();
 
-    void print(Actor owner);
+    String print(Actor owner);
 }

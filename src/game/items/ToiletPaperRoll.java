@@ -6,8 +6,8 @@ import edu.monash.fit2099.engine.items.Item;
 import static game.Utility.generateRandomInt;
 
 public class ToiletPaperRoll extends Item implements PrintableItem{
-    private final int ERRORRATE = 75;
-    private int CREDIT = 5;
+    private static final int ERRORRATE = 75;
+    private static int CREDIT = 5;
     private boolean printSuccessful;
 
     public ToiletPaperRoll() {
@@ -38,7 +38,21 @@ public class ToiletPaperRoll extends Item implements PrintableItem{
     }
 
     @Override
-    public void print(Actor owner) {
-        owner.addItemToInventory(new ToiletPaperRoll());
+    public String print(Actor owner) {
+        String msg = "";
+        int creditTaken = creditTaken();
+
+        if (getPrintSuccessful()) {
+            if (owner.getBalance() >= creditTaken) {
+                owner.deductBalance(creditTaken);
+                owner.addItemToInventory(this);
+                msg = owner.toString() + " successfully purchased " + this.toString() + " for " + String.valueOf(creditTaken) + " credits";
+            } else {
+                msg = owner.toString() + " does not have enough balance. Purchase failed.";
+            }
+        }
+
+        return msg;
+
     }
 }

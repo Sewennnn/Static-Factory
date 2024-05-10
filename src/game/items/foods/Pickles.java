@@ -11,7 +11,7 @@ import game.Utility;
 import java.util.Random;
 
 public class Pickles extends Item implements Consummable {
-    private final int HEALRATE = 1;
+    private static final int HEALRATE = 1;
     public Pickles() {
         super("Jar of Pickles", 'n', true);
     }

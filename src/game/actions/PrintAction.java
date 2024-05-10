@@ -18,24 +18,9 @@ public class PrintAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        String msg ;
-        int creditTaken = item.creditTaken();
-
-        if (item.getPrintSuccessful()){
-            if(actor.getBalance() >= creditTaken){
-                actor.deductBalance(creditTaken);
-                item.print(actor);
-                msg = actor.toString() + " successfully purchased " + item.toString() + " for " + String.valueOf(creditTaken) + " credits";
-            }
-            else{
-                msg = actor.toString() + " does not have enough balance. Purchase failed.";
-            }
-        }else{
-            msg = String.valueOf(creditTaken) + " credits are taken from Intern, but " + actor.toString() + " doesn't receive anything in return!" ;
-        }
-
-        return msg;
+        return this.item.print(actor);
     }
+
 
     @Override
     public String menuDescription(Actor actor) {
