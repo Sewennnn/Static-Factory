@@ -24,7 +24,7 @@ import java.util.TreeMap;
  */
 public abstract class Enemy extends Actor {
 
-    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
+    protected Map<Integer, Behaviour> behaviours = new TreeMap<>();
 
 
     /**
