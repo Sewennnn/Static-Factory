@@ -18,6 +18,6 @@ public class Utility {
     public static int generateRandomInt(int lower, int upper) {
 
         Random random = new Random();
-        return random.nextInt(upper -(lower+1)) + lower;
+        return random.nextInt(upper - lower + 1) + lower;
     }
 }
