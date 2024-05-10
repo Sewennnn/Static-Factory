@@ -12,6 +12,7 @@ import game.grounds.normal_grounds.Dirt;
 import game.grounds.normal_grounds.Floor;
 import game.grounds.consummable_grounds.Puddle;
 import game.grounds.normal_grounds.Wall;
+import game.grounds.ComputerTerminal;
 import game.items.foods.Gold;
 
 /**
@@ -87,10 +88,10 @@ public class Application {
 //        DragonSlayerSword sword = new DragonSlayerSword();
 //        gameMap.at(16,5).addItem(sword);
 //
-//        ComputerTerminal comp = new ComputerTerminal();
-//        gameMap.at(15,5).setGround(comp);
+        ComputerTerminal comp = new ComputerTerminal();
+        gameMap.at(15,5).setGround(comp);
 
-        player.addBalance(0);
+        player.addBalance(7777);
 
         world.run();
     }
