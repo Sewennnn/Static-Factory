@@ -8,12 +8,21 @@ import game.actions.AttackAction;
 
 import static game.Utility.generateRandomInt;
 
+/**
+ * Class representing a dragon slayer replica weapon
+ * Extends from the WeaponItem abstract class and implements the PrintableItem interface
+ * Created by:
+ * @author Choong Yu Xin
+ */
 public class DragonSlayerReplica extends WeaponItem implements PrintableItem{
 
     private static final int ERRORRATE = 50;
     private static final int CREDIT = 100;
     private boolean printSuccessful;
 
+    /**
+     * Constructor for the dragon slayer replica class
+     */
     public DragonSlayerReplica() {
 
         super("Dragon Slayer Replica", 'x', 50, "slashes", 75);
@@ -21,6 +30,12 @@ public class DragonSlayerReplica extends WeaponItem implements PrintableItem{
 
     }
 
+    /**
+     * A dragon slayer replica can perform certain actions
+     * @param otherActor the other actor
+     * @param location the location of the other actor
+     * @return ActionList of Actions that a dragon slayer replica can perform
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actionList = new ActionList();
@@ -28,15 +43,27 @@ public class DragonSlayerReplica extends WeaponItem implements PrintableItem{
         return actionList;
     }
 
+    /**
+     * Setter to set whether printing the dragon slayer replica is successful
+     * @param printSuccessful a boolean representing whether printing the dragon slayer replica is successful
+     */
     public void setPrintSuccessful(boolean printSuccessful) {
         this.printSuccessful = printSuccessful;
     }
 
+    /**
+     * Getter to get the base price of printing the dragon slayer replica
+     * @return an integer representing the base price of printing the dragon slayer replica
+     */
     @Override
     public int getCredit() {
         return CREDIT;
     }
 
+    /**
+     * The credits required by the computer terminal to print the dragon slayer replica
+     * @return an integer representing the credits required by the computer terminal to print the dragon slayer replica
+     */
     @Override
     public int creditTaken() {
         if (ERRORRATE >= generateRandomInt(0, 101)) {
@@ -48,11 +75,20 @@ public class DragonSlayerReplica extends WeaponItem implements PrintableItem{
 
     }
 
+    /**
+     * Getter to retrieve the boolean of whether the computer terminal can print the dragon slayer replica
+     * @return a boolean representing whether the computer terminal can print the dragon slayer replica
+     */
     @Override
     public boolean getPrintSuccessful() {
         return this.printSuccessful;
     }
 
+    /**
+     * What is displayed when an actor prints the dragon slayer item using the computer terminal
+     * @param owner the owner trying to print a PrintableItem
+     * @return a string displaying what happens when an actor prints the dragon slayer item using the computer terminal
+     */
     @Override
     public String print(Actor owner) {
         String msg;

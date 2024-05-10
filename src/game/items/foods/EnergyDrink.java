@@ -13,6 +13,13 @@ import game.items.foods.Consummable;
 
 import static game.Utility.generateRandomInt;
 
+/**
+ * Class representing an energy drink that an actor can print using a computer terminal and can also be consumed by the
+ * actor
+ * Extends the Item abstract class and implements the Printable Item and Consummable interfaces
+ * Created by:
+ * @author Choong Yu Xin
+ */
 public class EnergyDrink extends Item implements PrintableItem, Consummable {
 
     private static final int ERRORRATE = 20;
@@ -21,7 +28,9 @@ public class EnergyDrink extends Item implements PrintableItem, Consummable {
 
     private static final int HEALRATE = 1;
 
-
+    /**
+     * Constructor for the energy drink class
+     */
     public EnergyDrink() {
         super("Energy Drink", '*', true);
         this.printSuccessful = true;
@@ -29,13 +38,20 @@ public class EnergyDrink extends Item implements PrintableItem, Consummable {
 
     }
 
+    /**
+     * Getter to get the base price of printing the energy drink
+     * @return an integer representing the base price of printing the energy drink
+     */
     @Override
     public int getCredit(){
         return CREDIT;
     }
 
 
-
+    /**
+     * The credits required by the computer terminal to print the energy drink
+     * @return an integer representing the credits required by the computer terminal to print the energy drink
+     */
     @Override
     public int creditTaken(){
 
@@ -46,11 +62,20 @@ public class EnergyDrink extends Item implements PrintableItem, Consummable {
         else return CREDIT;
     }
 
+    /**
+     * Getter to retrieve the boolean of whether the computer terminal can print the energy drink
+     * @return a boolean representing whether the computer terminal can print the energy drink
+     */
     @Override
     public boolean getPrintSuccessful() {
         return this.printSuccessful;
     }
 
+    /**
+     * What is displayed when an actor prints the energy drink item using the computer terminal
+     * @param owner the owner trying to print a PrintableItem
+     * @return a string displaying what happens when an actor prints the energy drink item using the computer terminal
+     */
     @Override
     public String print(Actor owner) {
         String msg = "";
@@ -71,12 +96,23 @@ public class EnergyDrink extends Item implements PrintableItem, Consummable {
 
     }
 
+    /**
+     * An actor can consume the energy drink
+     * @param owner the actor consuming the item
+     * @return a string representing the actor consuming the energy drink
+     */
     @Override
     public String isConsummable(Actor owner) {
         owner.removeItemFromInventory(this);
         owner.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, HEALRATE);
         return "Player drinks " + this.toString() + ". " + owner.toString() + " feels energised.";
     }
+
+    /**
+     * ActionList of Actions that can be performed on the energy drink
+     * @param owner the actor that owns the item
+     * @return ActionList of Actions that can be performed on the energy drink
+     */
     @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actionList = new ActionList();

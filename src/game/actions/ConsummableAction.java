@@ -8,7 +8,7 @@ import game.items.foods.Consummable;
 /**
  * ConsummableAction class represents a consume action on eatables.
  * Created by
- * @author
+ * @author Choong Yu Xin, Liong Kah Yee
  */
 public class ConsummableAction extends Action {
 

@@ -9,12 +9,25 @@ import game.items.DragonSlayerReplica;
 import game.items.foods.EnergyDrink;
 import game.items.ToiletPaperRoll;
 
+/**
+ * Class that represents a computer terminal that can be used to print PrintableItems
+ */
 public class ComputerTerminal extends Ground {
 
+    /**
+     * Constructor for the computer terminal class
+     */
     public ComputerTerminal() {
         super('=');
     }
 
+    /**
+     * ActionList of Actions that a computer terminal can perform
+     * @param actor the Actor acting
+     * @param location the current Location
+     * @param direction the direction of the Ground from the Actor
+     * @return an ActionList of Actions that a computer terminal can perform
+     */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actionList = new ActionList();

@@ -10,12 +10,26 @@ import game.Utility;
 
 import java.util.Random;
 
+/**
+ * Class that represents a jar of pickles that can be picked up by an item and consumed by the actor
+ * Created by:
+ * @author Choong Yu Xin
+ */
 public class Pickles extends Item implements Consummable {
     private static final int HEALRATE = 1;
+
+    /**
+     * Constructor for the pickles class
+     */
     public Pickles() {
         super("Jar of Pickles", 'n', true);
     }
 
+    /**
+     * An actor can consume a jar of pickles
+     * @param owner the actor consuming the item
+     * @return a string representing the situation when the actor consumes a jar of pickles
+     */
     @Override
     public String isConsummable(Actor owner) {
         // 50% chance of being expired
@@ -30,6 +44,12 @@ public class Pickles extends Item implements Consummable {
             return "Player consumes an expired " + this + ". " + owner + " feels sick.";
         }
     }
+
+    /**
+     * ActionList of Actions that can be performed on the jar of pickles
+     * @param owner the actor that owns the item
+     * @return ActionList of Actions that can be performed on the jar of pickles
+     */
     @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actionList = new ActionList();

@@ -26,7 +26,11 @@ public class OldInheritreeFruit extends Item implements Consummable {
 
     }
 
-
+    /**
+     * An actor can consume old inheritree fruits
+     * @param owner the actor consuming the item
+     * @return a string representing the action when an actor consumes big fruits
+     */
     @Override
     public String isConsummable(Actor owner) {
         owner.removeItemFromInventory(this);
@@ -34,6 +38,11 @@ public class OldInheritreeFruit extends Item implements Consummable {
         return "Player eats " + this.toString() + "and gains " + HEALRATE + " hp";
     }
 
+    /**
+     * ActionList of Actions that can be performed on the old inheritree fruits
+     * @param owner the actor that owns the item
+     * @return ActionList of Actions that can be performed on the old inheritree fruits
+     */
     @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actionList = new ActionList();

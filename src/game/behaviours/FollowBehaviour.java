@@ -11,8 +11,22 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.Status;
 import game.actions.AttackAction;
 
+/**
+ * Class that implements the Behaviour interface to allow an actor to follow a target on the game map.
+ * Implements the Behaviour interface
+ * Created by:
+ * @author Tho Jun Quan
+ */
 public class FollowBehaviour implements Behaviour {
     Actor target;
+
+    /**
+     * Allows an actor to follow a target on the game map
+     * @param actor the Actor acting
+     * @param map the GameMap containing the Actor
+     * @return a MoveActorAction if the actor can move or DoNothingAction if the actor cannot move or null if there is no
+     * target to follow
+     */
     @Override
     public Action getAction(Actor actor, GameMap map) {
         for (Exit exit: map.locationOf(actor).getExits()){
@@ -41,6 +55,13 @@ public class FollowBehaviour implements Behaviour {
         }
         return new DoNothingAction();
     }
+
+    /**
+     * Computes the distance between two actors on the game map
+     * @param a location of the first actor
+     * @param b location of the second actor
+     * @return the Manhattan distance between two actors if an actor can only move in four cardinal directions
+     */
     private int distance(Location a, Location b) {
         return Math.abs(a.x() - b.x()) + Math.abs(a.y() - b.y());
     }

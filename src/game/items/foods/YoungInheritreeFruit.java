@@ -22,6 +22,11 @@ public class YoungInheritreeFruit extends Item implements Consummable {
         super("Young Inheritree Fruit", 'o', true);
     }
 
+    /**
+     * An actor can consume young inheritree fruits
+     * @param owner the actor consuming the item
+     * @return a string representing the actor consuming the young inheritree fruits
+     */
     @Override
     public String isConsummable(Actor owner) {
         owner.removeItemFromInventory(this);
@@ -29,6 +34,11 @@ public class YoungInheritreeFruit extends Item implements Consummable {
         return "Player eats " + this.toString() + "and gains " + HEALRATE + " hp";
     }
 
+    /**
+     * ActionList of Actions that can be performed on the young inheritree fruits
+     * @param owner the actor that owns the item
+     * @return ActionList of Actions that can be performed on the young inheritree fruits
+     */
     @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actionList = new ActionList();

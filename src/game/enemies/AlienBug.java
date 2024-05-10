@@ -11,6 +11,12 @@ import java.util.List;
 
 import static game.Utility.generateRandomInt;
 
+/**
+ * Constructor for the Alien Bug class
+ * Extends the Enemy abstract class
+ * Created by:
+ * @author Choong Yu Xin, Tho Jun Quan
+ */
 public class AlienBug extends Enemy{
     public AlienBug() {
         super("Feature-" + generateRandomInt(100, 1000), 'a', 2);
@@ -19,11 +25,21 @@ public class AlienBug extends Enemy{
         super.behaviours.put(2, new FollowBehaviour());
     }
 
+    /**
+     * Returns a new instance of an Alien Bug
+     * @return a new instance of an Alien Bug
+     */
     @Override
     public Enemy returnNewEnemy() {
         return(new AlienBug());
     }
 
+    /**
+     * What happens when the Alien Bug is killed
+     * @param actor the perpetrator
+     * @param map where the actor fell unconscious
+     * @return a string representing an Alien Bug being killed
+     */
     @Override
     public String unconscious(Actor actor, GameMap map) {
         List<Item> items = this.getItemInventory();
