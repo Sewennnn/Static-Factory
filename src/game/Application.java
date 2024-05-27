@@ -7,15 +7,22 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.enemies.AlienBug;
 import game.enemies.HuntsmanSpider;
+import game.enemies.SuspiciousAstronaut;
 import game.grounds.normal_grounds.Dirt;
 import game.grounds.normal_grounds.Floor;
-import game.grounds.normal_grounds.Puddle;
+import game.grounds.consummable_grounds.Puddle;
 import game.grounds.normal_grounds.Wall;
+import game.grounds.ComputerTerminal;
 import game.grounds.spawner_grounds.CraterAlienBug;
 import game.grounds.spawner_grounds.CraterSpider;
 import game.grounds.spawner_grounds.CraterSusAstro;
-import game.items.MetalSheet;
+import game.grounds.trees.YoungInheritree;
+import game.items.LargeBolt;
+import game.items.MetalPipe;
+import game.items.foods.Gold;
+import game.items.foods.Pickles;
 
 /**
  * The main class to start the game.
@@ -28,28 +35,28 @@ public class Application {
 
     public static void main(String[] args) {
 
+
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle());
+                new Wall(), new Floor(), new Puddle(), new ComputerTerminal(), new YoungInheritree());
 
-        MetalSheet metalSheet = new MetalSheet();
         List<String> map = Arrays.asList(
-                        "...~~~~.........~~~...........",
-                        "...~~~~.......................",
-                        "...~~~........................",
-                        "..............................",
-                        ".............#####............",
-                        ".............#___#...........~",
-                        ".............#___#..........~~",
-                        ".............##_##.........~~~",
-                        ".................~~........~~~",
-                        "................~~~~.......~~~",
-                        ".............~~~~~~~........~~",
-                        "......~.....~~~~~~~~.........~",
-                        ".....~~~...~~~~~~~~~..........",
-                        ".....~~~~~~~~~~~~~~~~........~",
-                        ".....~~~~~~~~~~~~~~~~~~~....~~");
+                "...~~~~.........~~~...........",
+                "...~~~~.......................",
+                "...~~~...................t....",
+                "..............................",
+                ".............#####............",
+                ".............#_=_#...........~",
+                ".............#___#..........~~",
+                ".............##_##.........~~~",
+                ".................~~........~~~",
+                "................~~~~.......~~~",
+                ".............~~~~~~~........~~",
+                "......~.....~~~~~~~~.........~",
+                ".....~~~...~~~~~~~~~..........",
+                ".....~~~~~~~~~~~~~~~~........~",
+                ".....~~~~~~~~~~~~~~~~~~~....~~");
 
         GameMap gameMap = new GameMap(groundFactory, map);
         world.addGameMap(gameMap);
@@ -63,21 +70,26 @@ public class Application {
             }
         }
 
-//        gameMap.at(7, 9).addActor(new HuntsmanSpider());
 
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
 
+        gameMap.at(8,7).addItem(new Pickles());
+
+        gameMap.at(4,3).addItem(new Gold());
+
         CraterSpider craterSpider = new CraterSpider();
-//        gameMap.at(3,4).setGround(craterSpider);
+        gameMap.at(3,4).setGround(craterSpider);
         CraterAlienBug craterAlienBug = new CraterAlienBug();
         gameMap.at(8,1).setGround(craterAlienBug);
         CraterSusAstro craterSusAstro = new CraterSusAstro();
-//        gameMap.at(4,6).setGround(craterSusAstro);
-        gameMap.at(8,0).addItem(metalSheet);
-        gameMap.at(7,6).addItem(metalSheet);
-        gameMap.at(8,5).addItem(metalSheet);
-        gameMap.at(8,3).addItem(metalSheet);
+        gameMap.at(4,6).setGround(craterSusAstro);
+
+
+        gameMap.at(15,9).addItem(new MetalPipe());
+
+        gameMap.at(15,9).addItem(new LargeBolt());
+        gameMap.at(15,9).addItem(new Pickles());
 
 
 

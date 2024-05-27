@@ -1,6 +1,6 @@
 package game.grounds.trees;
 
-import game.items.fruits.YoungInheritreeFruit;
+import game.items.foods.YoungInheritreeFruit;
 
 /**
  * Class to create a young Inheritree.

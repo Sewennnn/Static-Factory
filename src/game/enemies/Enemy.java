@@ -36,6 +36,7 @@ public abstract class Enemy extends Actor {
     public Enemy(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         addCapability(Status.ENEMY);
+        this.behaviours.put(999, new WanderBehaviour());
     }
 
     /**

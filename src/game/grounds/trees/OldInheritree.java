@@ -1,6 +1,6 @@
 package game.grounds.trees;
 
-import game.items.fruits.OldInheritreeFruit;
+import game.items.foods.OldInheritreeFruit;
 
 /**
  * Class to create an old Inheritree.

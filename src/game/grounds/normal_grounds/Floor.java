@@ -2,6 +2,7 @@ package game.grounds.normal_grounds;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
+import game.Ability;
 import game.Status;
 
 /**
@@ -29,6 +30,6 @@ public class Floor extends Ground {
      */
     @Override
     public boolean canActorEnter(Actor actor) {
-        return actor.hasCapability(Status.HOSTILE_TO_ENEMY);
+        return actor.hasCapability(Ability.ENTER_SPACESHIP);
     }
 }

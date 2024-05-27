@@ -2,8 +2,13 @@ package game.enemies;
 
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.behaviours.AttackBehaviour;
-import game.behaviours.WanderBehaviour;
 
+/**
+ * Class representing a Huntsman Spider
+ * Extends the Enemy abstract class
+ * Created by:
+ * @author Liong Kah Yee, Choong Yu Xin
+ */
 public class HuntsmanSpider extends Enemy {
     //private Map<Integer, Behaviour> behaviours = new HashMap<>();
     private IntrinsicWeapon weapon;
@@ -16,8 +21,8 @@ public class HuntsmanSpider extends Enemy {
     public HuntsmanSpider() {
         super("Huntsman Spider", '8', 1);
         this.weapon = new IntrinsicWeapon(1, "kicks", 25);
-        this.behaviours.put(999, new WanderBehaviour());
-        this.behaviours.put(0, new AttackBehaviour());
+
+        super.behaviours.put(0, new AttackBehaviour());
     }
 
     /**

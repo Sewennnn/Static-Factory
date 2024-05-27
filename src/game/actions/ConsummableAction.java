@@ -3,12 +3,12 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.fruits.Consummable;
+import game.items.foods.Consummable;
 
 /**
  * ConsummableAction class represents a consume action on eatables.
  * Created by
- * @author
+ * @author Choong Yu Xin, Liong Kah Yee
  */
 public class ConsummableAction extends Action {
 
@@ -47,6 +47,6 @@ public class ConsummableAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return "Player eats " + consummable;
+        return "Player consumes " + consummable;
     }
 }

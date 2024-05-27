@@ -5,7 +5,7 @@ import game.enemies.HuntsmanSpider;
 
 /**
  * Class that creates a crater on the map that spawns Huntsman Spiders.
- * Extends the EnemySpawner abstract class.
+ * Extends the Crater abstract class.
  * Created by
  * @author Choong Yu Xin
  */

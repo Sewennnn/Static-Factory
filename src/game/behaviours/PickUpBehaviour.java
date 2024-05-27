@@ -11,7 +11,20 @@ import game.Utility;
 
 import java.util.List;
 
+/**
+ * Class representing a behaviour that is possessed by an actor to pick up items on the ground
+ * Implements the Behaviour interface
+ * Created by:
+ * @author Tan Yu Jac
+ */
 public class PickUpBehaviour implements Behaviour {
+
+    /**
+     * Allows an actor to pick up items on the ground
+     * @param actor the Actor acting
+     * @param map the GameMap containing the Actor
+     * @return PickUpAction if there are items to pick up or null if there are no items to pick up
+     */
     @Override
     public Action getAction(Actor actor, GameMap map){
         Location actorLocation = map.locationOf(actor);

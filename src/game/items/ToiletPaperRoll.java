@@ -1,0 +1,80 @@
+package game.items;
+
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+
+import static game.Utility.generateRandomInt;
+
+/**
+ * Class representing toilet paper rolls that an actor can print using a computer terminal and can also be consumed by
+ * the actor
+ * Created by:
+ * @author Choong Yu Xin
+ */
+public class ToiletPaperRoll extends Item implements PrintableItem{
+    private static final int ERRORRATE = 75;
+    private static int CREDIT = 5;
+    private boolean printSuccessful;
+
+    /**
+     * Constructor for the toilet paper roll class
+     */
+    public ToiletPaperRoll() {
+        super("Toilet Paper Roll", 's', true);
+        this.printSuccessful = true;
+    }
+
+    /**
+     * Getter to get the credit price of the toilet paper roll
+     * @return
+     */
+    @Override
+    public int getCredit() {
+        return CREDIT;
+    }
+
+    /**
+     * Returns the credit required by the computer terminal to print the toilet paper roll
+     * @return integer representing the credit required by the computer terminal to print the toilet paper roll
+     */
+    @Override
+    public int creditTaken() {
+        if(ERRORRATE >= generateRandomInt(0, 101)){
+            return 1;
+        }
+        return CREDIT;
+    }
+
+    /**
+     * Getter to get whether the computer terminal can print the toilet paper roll
+     * @return a boolean representing whether the computer terminal can print the toilet paper roll
+     */
+    @Override
+    public boolean getPrintSuccessful() {
+        return this.printSuccessful;
+    }
+
+    /**
+     * Returns a message of whether the actor managed to pay credits to print the toilet paper roll
+     * @param owner the owner owning the toilet paper roll
+     * @return a string representing what happens when the actor attempts to print the toilet paper roll
+     */
+    @Override
+    public String print(Actor owner) {
+        String msg = "";
+        int creditTaken = creditTaken();
+
+        if (getPrintSuccessful()) {
+            if (owner.getBalance() >= creditTaken) {
+                owner.deductBalance(creditTaken);
+                owner.addItemToInventory(this);
+                msg = owner.toString() + " successfully purchased " + this.toString() + " for " + String.valueOf(creditTaken) + " credits";
+            } else {
+                msg = owner.toString() + " does not have enough balance. Purchase failed.";
+            }
+        }
+
+        return msg;
+
+    }
+}
