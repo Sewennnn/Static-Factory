@@ -19,17 +19,17 @@ public class Astley extends Item implements PrintableItem{
 
     @Override
     public int getCredit() {
-        return 0;
+        return CREDIT;
     }
 
     @Override
     public int creditTaken() {
-        return 0;
+        return CREDIT;
     }
 
     @Override
     public boolean getPrintSuccessful() {
-        return false;
+        return this.printSuccessful;
     }
 
     @Override
