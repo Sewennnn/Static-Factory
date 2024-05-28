@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.PrintAction;
+import game.items.Astley;
 import game.items.DragonSlayerReplica;
 import game.items.foods.EnergyDrink;
 import game.items.ToiletPaperRoll;
@@ -34,6 +35,7 @@ public class ComputerTerminal extends Ground {
         actionList.add(new PrintAction(new EnergyDrink()));
         actionList.add(new PrintAction(new DragonSlayerReplica()));
         actionList.add(new PrintAction(new ToiletPaperRoll()));
+        actionList.add(new PrintAction(new Astley()));
         return actionList;
     }
 
