@@ -90,7 +90,7 @@ public class Application {
 
         gameMap.at(15,9).addItem(new LargeBolt());
         gameMap.at(15,9).addItem(new Pickles());
-
+        player.addBalance(999);
 
 
 
