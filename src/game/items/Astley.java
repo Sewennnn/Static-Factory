@@ -2,11 +2,14 @@ package game.items;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Location;
 
 public class Astley extends Item implements PrintableItem{
+    private int turns;
     private static final int ERRORRATE = 0;
     private static final int CREDIT = 50;
     private boolean printSuccessful;
+    private boolean subscribed;
 
     /**
     * Constructor to create an Astley item.
@@ -14,6 +17,8 @@ public class Astley extends Item implements PrintableItem{
     public Astley(){
         super("Astley", 'z', true);
         this.printSuccessful = true;
+        this.turns = 0;
+        this.subscribed = true;
     }
 
 
@@ -53,5 +58,16 @@ public class Astley extends Item implements PrintableItem{
 
         return msg;
     }
-
+    @Override
+    public void tick(Location currentLocation, Actor actor) {
+        turns++;
+        if (turns % 5 == 0) {
+            if (actor.getBalance() > 0) {
+                actor.deductBalance(1);
+                subscribed = true;
+            } else {
+                subscribed = false;
+            }
+        }
+    }
 }
