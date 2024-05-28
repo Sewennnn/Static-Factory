@@ -5,6 +5,12 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.SellAction;
+import game.Sellable;
+import game.Status;
 import game.actions.ConsummableAction;
 
 /**
@@ -12,9 +18,10 @@ import game.actions.ConsummableAction;
  * Created by:
  * @author Choong Yu Xin
  */
-public class OldInheritreeFruit extends Item implements Consummable {
+public class OldInheritreeFruit extends Item implements Consummable, Sellable {
 
     private final int HEALRATE = 2;
+    private final int PRICE = 30;
 
 
     /**
@@ -22,8 +29,6 @@ public class OldInheritreeFruit extends Item implements Consummable {
      */
     public OldInheritreeFruit(){
         super("Old Inheritree Fruit", 'O', true);
-
-
     }
 
     /**
@@ -38,16 +43,24 @@ public class OldInheritreeFruit extends Item implements Consummable {
         return "Player eats " + this.toString() + "and gains " + HEALRATE + " hp";
     }
 
+    @Override
+    public String sellItem(Actor owner, Actor buyer){
+        owner.removeItemFromInventory(this);
+        owner.addBalance(PRICE);
+        buyer.addItemToInventory(this);
+        return owner.toString() + " sells " + this + " for " + PRICE + " credits";
+    }
+
     /**
      * ActionList of Actions that can be performed on the old inheritree fruits
      * @param owner the actor that owns the item
      * @return ActionList of Actions that can be performed on the old inheritree fruits
      */
     @Override
-    public ActionList allowableActions(Actor owner) {
+    public ActionList allowableActions(Actor owner, Location location) {
         ActionList actionList = new ActionList();
         actionList.add(new ConsummableAction(this));
+        actionList.add(new SellAction(this));
         return actionList;
-
     }
 }
