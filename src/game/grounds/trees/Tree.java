@@ -50,7 +50,7 @@ public abstract class Tree extends Ground {
         }
         if(dropFruits()){
             List<Exit> possible_location = location.getExits();
-            int random_no = Utility.generateRandomInt(0, possible_location.size());
+            int random_no = Utility.generateRandomInt(0, possible_location.size()-1);
             Exit exit = possible_location.get(random_no);
             Location adjacentLocation = exit.getDestination();
             adjacentLocation.addItem(fruit);
