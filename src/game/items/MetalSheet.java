@@ -12,7 +12,7 @@ import game.Utility;
  */
 public class MetalSheet extends Item implements Sellable {
     private final int PRICE = 20;
-    private final int SPECIAL_EVENT = 60;
+    private static final int SPECIAL_EVENT = 60;
     /**
      * Constructor to create a MetalSheet item.
      */
