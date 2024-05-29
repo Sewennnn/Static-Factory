@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
+import game.Sellable;
 import game.actions.AttackAction;
 
 /**
@@ -11,7 +12,8 @@ import game.actions.AttackAction;
  * Created by:
  * @author
  */
-public class MetalPipe extends WeaponItem {
+public class MetalPipe extends WeaponItem implements Sellable {
+    private final int PRICE = 35;
     /**
      * Constructor to create a MetalPipe weapon item.
      *
@@ -32,7 +34,18 @@ public class MetalPipe extends WeaponItem {
         ActionList actionList = new ActionList();
         actionList.add(new AttackAction(otherActor, location.toString(), this));
         return actionList;
+    }
 
+    @Override
+    public String sellItem(Actor owner, Actor buyer) {
+        owner.removeItemFromInventory(this);
+        owner.addBalance(this.creditReceived());
+        buyer.addItemToInventory(this);
+        return owner.toString() + " sells " + this + " for " + PRICE + " credits";
+    }
 
+    @Override
+    public int creditReceived() {
+        return PRICE;
     }
 }
