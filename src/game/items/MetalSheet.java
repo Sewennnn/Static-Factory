@@ -1,10 +1,14 @@
 package game.items;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.SellAction;
 import game.Sellable;
 import game.Utility;
+import game.actions.ConsummableAction;
 
 /**
  * Class representing a MetalSheet item.
@@ -20,6 +24,13 @@ public class MetalSheet extends Item implements Sellable {
      */
     public MetalSheet(){
         super("sheet", '%', true);
+    }
+
+    @Override
+    public ActionList allowableActions(Actor owner, Location location) {
+        ActionList actionList = new ActionList();
+        actionList.add(new SellAction(this));
+        return actionList;
     }
 
     @Override
