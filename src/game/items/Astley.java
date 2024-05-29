@@ -74,6 +74,7 @@ public class Astley extends Item implements PrintableItem, Monologist {
 
         return msg;
     }
+
     @Override
     public void tick(Location currentLocation, Actor actor) {
         turns++;
@@ -85,5 +86,40 @@ public class Astley extends Item implements PrintableItem, Monologist {
                 setSubscribed(false);
             }
         }
+    }
+
+    @Override
+    public ActionList allowableActions(Actor owner) {
+        ActionList actionList = new ActionList();
+        if (getSubscribed()) {
+            actionList.add(new MonologueAction(this));
+        }
+        return actionList;
+    }
+
+    @Override
+    public String createMonologue(Actor actor) {
+        ArrayList<String> monologues = new ArrayList<>();
+        monologues.add("The factory will never gonna give you up, valuable intern!");
+        monologues.add("We promise we never gonna let you down with a range of staff benefits.");
+        monologues.add("We never gonna run around and desert you, dear intern!");
+
+        if(actor.getItemInventory().size() > 10){
+            System.out.println(actor.getItemInventory().size());
+            monologues.add("We never gonna make you cry with unfair compensation.");
+        }
+
+        if(actor.getBalance() > 50){
+            System.out.println(actor.getBalance());
+            monologues.add("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.");
+        }
+
+        if(actor.getAttribute(BaseActorAttributes.HEALTH) < 2){
+            System.out.println(actor.getAttribute(BaseActorAttributes.HEALTH));
+            monologues.add("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.");
+        }
+
+        int random = Utility.generateRandomInt(0, monologues.size()-1);
+        return monologues.get(random);
     }
 }
