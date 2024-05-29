@@ -3,6 +3,8 @@ package game.items.foods;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import game.Sellable;
+import game.Utility;
 import game.actions.ConsummableAction;
 import game.items.foods.Consummable;
 
@@ -12,7 +14,9 @@ import game.items.foods.Consummable;
  * Created by:
  * @author Liong Kah Yee
  */
-public class Gold extends Item implements Consummable {
+public class Gold extends Item implements Consummable, Sellable {
+    private final int PRICE = 500;
+    private static final int SPECIAL_EVENT = 25;
     /**
      * Constructor for the pot of gold
      */
@@ -45,4 +49,21 @@ public class Gold extends Item implements Consummable {
 
     }
 
+    @Override
+    public String sellItem(Actor owner, Actor buyer) {
+        owner.removeItemFromInventory(this);
+        buyer.addItemToInventory(this);
+        int balanceReceived = creditReceived();
+        owner.addBalance(balanceReceived);
+        return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
+    }
+
+    @Override
+    public int creditReceived() {
+        if (Utility.generateRandomInt(0,100) < SPECIAL_EVENT){
+            return 0;
+        }else{
+            return PRICE;
+        }
+    }
 }
