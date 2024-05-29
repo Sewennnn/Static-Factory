@@ -2,6 +2,9 @@ package game.items;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.Sellable;
+import game.Utility;
 
 import static game.Utility.generateRandomInt;
 
@@ -11,10 +14,13 @@ import static game.Utility.generateRandomInt;
  * Created by:
  * @author Choong Yu Xin
  */
-public class ToiletPaperRoll extends Item implements PrintableItem{
+public class ToiletPaperRoll extends Item implements PrintableItem, Sellable {
     private static final int ERRORRATE = 75;
     private static int CREDIT = 5;
     private boolean printSuccessful;
+    private final int PRICE = 1;
+    private static final int SPECIAL_EVENT = 50;
+    private int balanceReceived;
 
     /**
      * Constructor for the toilet paper roll class
@@ -76,5 +82,16 @@ public class ToiletPaperRoll extends Item implements PrintableItem{
 
         return msg;
 
+    }
+
+    @Override
+    public String sellItem(Actor owner, Actor buyer, GameMap map) {
+        if (Utility.generateRandomInt(0,100) < SPECIAL_EVENT){
+            return owner.unconscious(buyer, map);
+        }else{
+            balanceReceived = PRICE;
+            owner.addBalance(balanceReceived);
+            return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
+        }
     }
 }
