@@ -1,4 +1,4 @@
-package game;
+package utilities;
 
 /**
  * Fancy messages used to print the game title

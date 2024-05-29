@@ -7,9 +7,6 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.enemies.AlienBug;
-import game.enemies.HuntsmanSpider;
-import game.enemies.SuspiciousAstronaut;
 import game.grounds.normal_grounds.Dirt;
 import game.grounds.normal_grounds.Floor;
 import game.grounds.consummable_grounds.Puddle;
@@ -23,6 +20,7 @@ import game.items.LargeBolt;
 import game.items.MetalPipe;
 import game.items.foods.Gold;
 import game.items.foods.Pickles;
+import utilities.FancyMessage;
 
 /**
  * The main class to start the game.

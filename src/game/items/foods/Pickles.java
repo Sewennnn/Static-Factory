@@ -6,9 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import game.actions.ConsummableAction;
-import game.Utility;
-
-import java.util.Random;
+import utilities.Utility;
 
 /**
  * Class that represents a jar of pickles that can be picked up by an item and consumed by the actor
