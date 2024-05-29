@@ -1,10 +1,14 @@
 package game.items;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.SellAction;
 import game.Sellable;
 import game.Utility;
+import game.actions.ConsummableAction;
 
 import static game.Utility.generateRandomInt;
 
@@ -85,10 +89,18 @@ public class ToiletPaperRoll extends Item implements PrintableItem, Sellable {
     }
 
     @Override
+    public ActionList allowableActions(Actor owner, Location location) {
+        ActionList actionList = new ActionList();
+        actionList.add(new SellAction(this));
+        return actionList;
+    }
+
+    @Override
     public String sellItem(Actor owner, Actor buyer, GameMap map) {
         if (Utility.generateRandomInt(0,100) < SPECIAL_EVENT){
             return owner.unconscious(buyer, map);
         }else{
+            owner.removeItemFromInventory(this);
             balanceReceived = PRICE;
             owner.addBalance(balanceReceived);
             return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
