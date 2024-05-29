@@ -2,8 +2,11 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.Status;
 
 import java.util.Random;
 
@@ -56,6 +59,15 @@ public class AttackAction extends Action {
     public String execute(Actor actor, GameMap map) {
         if (weapon == null) {
             weapon = actor.getIntrinsicWeapon();
+        }
+        for (Exit exit: map.locationOf(actor).getExits()){
+            Location surrounding = exit.getDestination();
+            if (surrounding.containsAnActor()){
+                Actor buyer = surrounding.getActor();
+                if (buyer.hasCapability(Status.CAN_SELL_TO)){
+                    return "Player cannot attack the Humanoid!";
+                }
+            }
         }
 
         if (!(rand.nextInt(100) <= weapon.chanceToHit())) {
