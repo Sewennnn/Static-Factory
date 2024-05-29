@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.SellAction;
 import game.Sellable;
 import game.Utility;
 import game.actions.ConsummableAction;
@@ -47,6 +48,7 @@ public class Gold extends Item implements Consummable, Sellable {
     public ActionList allowableActions(Actor owner) {
         ActionList actionList = new ActionList();
         actionList.add(new ConsummableAction(this));
+        actionList.add(new SellAction(this));
         return actionList;
 
     }

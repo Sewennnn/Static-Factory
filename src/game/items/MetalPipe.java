@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
+import game.SellAction;
 import game.Sellable;
 import game.actions.AttackAction;
 
@@ -35,6 +36,7 @@ public class MetalPipe extends WeaponItem implements Sellable {
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actionList = new ActionList();
         actionList.add(new AttackAction(otherActor, location.toString(), this));
+        actionList.add(new SellAction(this));
         return actionList;
     }
 
