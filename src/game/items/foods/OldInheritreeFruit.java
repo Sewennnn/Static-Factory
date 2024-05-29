@@ -23,7 +23,7 @@ public class OldInheritreeFruit extends Item implements Consummable, Sellable {
     private final int HEALRATE = 2;
     private final int PRICE = 30;
 
-
+    private int balanceReceived;
     /**
      * Constructor to create an old Inheritree fruit.
      */
@@ -44,16 +44,12 @@ public class OldInheritreeFruit extends Item implements Consummable, Sellable {
     }
 
     @Override
-    public String sellItem(Actor owner, Actor buyer){
+    public String sellItem(Actor owner, Actor buyer, GameMap map){
         owner.removeItemFromInventory(this);
-        owner.addBalance(this.creditReceived());
         buyer.addItemToInventory(this);
-        return owner.toString() + " sells " + this + " for " + PRICE + " credits";
-    }
-
-    @Override
-    public int creditReceived() {
-        return PRICE;
+        balanceReceived = PRICE;
+        owner.addBalance(balanceReceived);
+        return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
     }
 
     /**

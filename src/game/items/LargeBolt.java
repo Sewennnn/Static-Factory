@@ -2,6 +2,7 @@ package game.items;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.Sellable;
 
 
@@ -12,6 +13,7 @@ import game.Sellable;
  */
 public class LargeBolt extends Item implements Sellable {
     private final int PRICE = 25;
+    private int balanceReceived;
 
     /**
      * Constructor to create a large bolt item.
@@ -22,15 +24,11 @@ public class LargeBolt extends Item implements Sellable {
 
 
     @Override
-    public String sellItem(Actor owner, Actor buyer) {
+    public String sellItem(Actor owner, Actor buyer, GameMap map) {
         owner.removeItemFromInventory(this);
-        owner.addBalance(this.creditReceived());
         buyer.addItemToInventory(this);
-        return owner.toString() + " sells " + this + " for " + PRICE + " credits";
-    }
-
-    @Override
-    public int creditReceived() {
-        return PRICE;
+        balanceReceived = PRICE;
+        owner.addBalance(balanceReceived);
+        return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
     }
 }
