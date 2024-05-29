@@ -26,7 +26,7 @@ public class Astley extends Item implements PrintableItem, Monologist {
     public Astley() {
         super("Astley", 'z', true);
         this.printSuccessful = true;
-        this.turns = 1;
+        this.turns = 0;
         this.subscribed = true;
     }
 
