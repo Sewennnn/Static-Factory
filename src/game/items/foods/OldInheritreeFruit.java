@@ -46,9 +46,14 @@ public class OldInheritreeFruit extends Item implements Consummable, Sellable {
     @Override
     public String sellItem(Actor owner, Actor buyer){
         owner.removeItemFromInventory(this);
-        owner.addBalance(PRICE);
+        owner.addBalance(this.creditReceived());
         buyer.addItemToInventory(this);
         return owner.toString() + " sells " + this + " for " + PRICE + " credits";
+    }
+
+    @Override
+    public int creditReceived() {
+        return PRICE;
     }
 
     /**
