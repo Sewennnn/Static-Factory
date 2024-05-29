@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
+import game.Sellable;
 import game.actions.ConsummableAction;
 import game.Utility;
 
@@ -15,8 +16,10 @@ import java.util.Random;
  * Created by:
  * @author Choong Yu Xin
  */
-public class Pickles extends Item implements Consummable {
+public class Pickles extends Item implements Consummable, Sellable {
     private static final int HEALRATE = 1;
+    private final int PRICE = 25;
+    private static final int SPECIAL_EVENT = 50;
 
     /**
      * Constructor for the pickles class
@@ -56,5 +59,23 @@ public class Pickles extends Item implements Consummable {
         actionList.add(new ConsummableAction(this));
         return actionList;
 
+    }
+
+    @Override
+    public String sellItem(Actor owner, Actor buyer) {
+        owner.removeItemFromInventory(this);
+        buyer.addItemToInventory(this);
+        int balanceReceived = creditReceived();
+        owner.addBalance(balanceReceived);
+        return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
+    }
+
+    @Override
+    public int creditReceived() {
+        if (Utility.generateRandomInt(0,100) < SPECIAL_EVENT){
+            return PRICE * 2;
+        }else{
+            return PRICE;
+        }
     }
 }
