@@ -19,7 +19,7 @@ public class SellAction extends Action {
             if (surrounding.containsAnActor()){
                 Actor buyer = surrounding.getActor();
                 if (buyer.hasCapability(Status.CAN_SELL_TO)){
-                    return sellable.sellItem(actor, buyer);
+                    return sellable.sellItem(actor, buyer, map);
                 }
             }
         }
