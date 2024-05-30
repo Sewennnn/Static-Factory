@@ -7,7 +7,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actions.PrintAction;
 import game.items.DragonSlayerReplica;
 import game.items.foods.EnergyDrink;
-import game.items.ToiletPaperRoll;
+import game.sellables.ToiletPaperRoll;
 
 /**
  * Class that represents a computer terminal that can be used to print PrintableItems

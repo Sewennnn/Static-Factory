@@ -1,14 +1,14 @@
-package game.items;
+package game.sellables;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.SellAction;
-import game.Sellable;
+import game.actions.SellAction;
+import game.items.PrintableItem;
+import game.sellables.Sellable;
 import game.Utility;
-import game.actions.ConsummableAction;
 
 import static game.Utility.generateRandomInt;
 

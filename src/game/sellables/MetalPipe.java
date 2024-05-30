@@ -1,12 +1,12 @@
-package game.items;
+package game.sellables;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
-import game.SellAction;
-import game.Sellable;
+import game.actions.SellAction;
+import game.sellables.Sellable;
 import game.actions.AttackAction;
 
 /**
