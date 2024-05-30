@@ -11,7 +11,6 @@ import game.items.PrintableItem;
 import game.items.Theseus;
 import game.items.foods.EnergyDrink;
 import game.items.ToiletPaperRoll;
-import utilities.Map;
 
 import java.util.ArrayList;
 import java.util.Arrays;

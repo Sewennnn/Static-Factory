@@ -3,7 +3,7 @@ package game.items;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 
-import static utilities.Utility.generateRandomInt;
+import static game.utilities.Utility.generateRandomInt;
 
 /**
  * Class representing toilet paper rolls that an actor can print using a computer terminal and can also be consumed by
