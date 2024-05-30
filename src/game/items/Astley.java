@@ -16,6 +16,9 @@ public class Astley extends Item implements PrintableItem, Monologist {
     private int turns;
     private static final int ERRORRATE = 0;
     private static final int CREDIT = 50;
+    private static final int ITEM_REQ = 10;
+    private static final int BALANCE_REQ = 50;
+    private static final int HEALTH_REQ = 2;
     private boolean printSuccessful;
     private boolean subscribed;
 
@@ -104,15 +107,15 @@ public class Astley extends Item implements PrintableItem, Monologist {
         monologues.add("We promise we never gonna let you down with a range of staff benefits.");
         monologues.add("We never gonna run around and desert you, dear intern!");
 
-        if(actor.getItemInventory().size() > 10){
+        if(actor.getItemInventory().size() > ITEM_REQ){
             monologues.add("We never gonna make you cry with unfair compensation.");
         }
 
-        if(actor.getBalance() > 50){
+        if(actor.getBalance() > BALANCE_REQ){
             monologues.add("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.");
         }
 
-        if(actor.getAttribute(BaseActorAttributes.HEALTH) < 2){
+        if(actor.getAttribute(BaseActorAttributes.HEALTH) < HEALTH_REQ){
             monologues.add("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.");
         }
 
