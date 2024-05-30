@@ -1,5 +1,8 @@
 package game.grounds.trees;
 
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Location;
+import game.behaviours.DropFruitBehaviour;
 import game.items.foods.OldInheritreeFruit;
 
 /**
@@ -7,26 +10,22 @@ import game.items.foods.OldInheritreeFruit;
  * Created by
  * @author Choong Yu Xin
  */
-public class OldInheritree extends Tree {
-
-    /**
-     * Constructor to create an OldInheritree.
-     * It can drop old Inheritree fruits with a dropRate of 20.
-     *
-     */
-    public OldInheritree() {
-        super('T', new OldInheritreeFruit(), 20);
-    }
-
-
-    /**
-     * Tree is already mature, so just return the tree object.
-     *
-     * @return a new instance of the matured tree(OldInheritree)
-     */
+public class OldInheritree implements TreeState {
+    private final Item fruit = new OldInheritreeFruit();
+    private final int dropFruitRate = 20;
+    private final DropFruitBehaviour dropFruitBehaviour = new DropFruitBehaviour();
 
     @Override
-    protected Tree mature() {
-        return this;
+    public void tick(Location location, Tree tree){
+        dropFruitBehaviour.dropFruit(location, fruit, dropFruitRate);
+    }
+
+    @Override
+    public DropFruitBehaviour getDropFruitBehaviour(){
+        return dropFruitBehaviour;
+    }
+    @Override
+    public char getDisplayChar() {
+        return 'T';
     }
 }
