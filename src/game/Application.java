@@ -1,11 +1,13 @@
 package game;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.grounds.normal_grounds.Dirt;
 import game.grounds.normal_grounds.Floor;
@@ -38,11 +40,15 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new ComputerTerminal(), new YoungInheritree());
+                new Wall(), new Floor(), new Puddle(), new YoungInheritree());
 
 
         GameMap gameMap = new GameMap(groundFactory, Map.POLYMORPHIA);
+        GameMap parkingLotMap = new GameMap(groundFactory, Map.PARKING_LOT);
+        GameMap refactorioMap = new GameMap(groundFactory, Map.REFACTORIO);
         world.addGameMap(gameMap);
+        world.addGameMap(parkingLotMap);
+        world.addGameMap(refactorioMap);
 
         for (String line : FancyMessage.TITLE.split("\n")) {
             new Display().println(line);
@@ -54,9 +60,15 @@ public class Application {
         }
 
 
+
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
         player.addBalance(10000);
+        HashMap<Location, String> polymorphiaTravelMaps = new HashMap<>();
+        polymorphiaTravelMaps.put(parkingLotMap.at(3,3), "Parking Lot");
+        polymorphiaTravelMaps.put(refactorioMap.at(15, 6), "Refactorio");
+
+        gameMap.at(15,5).setGround(new ComputerTerminal(polymorphiaTravelMaps));
 
         gameMap.at(8,7).addItem(new Pickles());
 
