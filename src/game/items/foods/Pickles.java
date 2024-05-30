@@ -39,7 +39,7 @@ public class Pickles extends Item implements Consummable, Sellable {
     @Override
     public String isConsummable(Actor owner) {
         // 50% chance of being expired
-        int isExpired = Utility.generateRandomInt(0, 101);
+        int isExpired = Utility.generateRandomInt(0, 100);
         if (isExpired < 50){
             owner.removeItemFromInventory(this);
             owner.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, HEALRATE);
