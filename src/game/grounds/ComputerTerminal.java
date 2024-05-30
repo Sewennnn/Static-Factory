@@ -6,13 +6,21 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.PrintAction;
 import game.items.DragonSlayerReplica;
+import game.items.PrintableItem;
+import game.items.Theseus;
 import game.items.foods.EnergyDrink;
 import game.items.ToiletPaperRoll;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Class that represents a computer terminal that can be used to print PrintableItems
  */
 public class ComputerTerminal extends Ground {
+
+    private final List<PrintableItem> printables = new ArrayList<>(Arrays.asList(new EnergyDrink(), new DragonSlayerReplica(), new ToiletPaperRoll(), new Theseus()));
 
     /**
      * Constructor for the computer terminal class
@@ -31,9 +39,11 @@ public class ComputerTerminal extends Ground {
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actionList = new ActionList();
-        actionList.add(new PrintAction(new EnergyDrink()));
-        actionList.add(new PrintAction(new DragonSlayerReplica()));
-        actionList.add(new PrintAction(new ToiletPaperRoll()));
+        for(PrintableItem printable: this.printables){
+            actionList.add(new PrintAction(printable));
+
+        }
+
         return actionList;
     }
 

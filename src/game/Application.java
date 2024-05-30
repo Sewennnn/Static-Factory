@@ -21,6 +21,7 @@ import game.items.MetalPipe;
 import game.items.foods.Gold;
 import game.items.foods.Pickles;
 import utilities.FancyMessage;
+import utilities.Map;
 
 /**
  * The main class to start the game.
@@ -39,24 +40,8 @@ public class Application {
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
                 new Wall(), new Floor(), new Puddle(), new ComputerTerminal(), new YoungInheritree());
 
-        List<String> map = Arrays.asList(
-                "...~~~~.........~~~...........",
-                "...~~~~.......................",
-                "...~~~...................t....",
-                "..............................",
-                ".............#####............",
-                ".............#_=_#...........~",
-                ".............#___#..........~~",
-                ".............##_##.........~~~",
-                ".................~~........~~~",
-                "................~~~~.......~~~",
-                ".............~~~~~~~........~~",
-                "......~.....~~~~~~~~.........~",
-                ".....~~~...~~~~~~~~~..........",
-                ".....~~~~~~~~~~~~~~~~........~",
-                ".....~~~~~~~~~~~~~~~~~~~....~~");
 
-        GameMap gameMap = new GameMap(groundFactory, map);
+        GameMap gameMap = new GameMap(groundFactory, Map.POLYMORPHIA);
         world.addGameMap(gameMap);
 
         for (String line : FancyMessage.TITLE.split("\n")) {
@@ -71,6 +56,7 @@ public class Application {
 
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
+        player.addBalance(10000);
 
         gameMap.at(8,7).addItem(new Pickles());
 
