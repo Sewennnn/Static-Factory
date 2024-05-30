@@ -101,6 +101,7 @@ public class ToiletPaperRoll extends Item implements PrintableItem, Sellable {
             return owner.unconscious(buyer, map);
         }else{
             owner.removeItemFromInventory(this);
+            buyer.addItemToInventory(this);
             balanceReceived = PRICE;
             owner.addBalance(balanceReceived);
             return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
