@@ -1,6 +1,7 @@
 package game.grounds.trees;
 
-import game.items.foods.YoungInheritreeFruit;
+import edu.monash.fit2099.engine.positions.Location;
+import game.behaviours.DropFruitBehaviour;
 
 /**
  * Class to create a young Inheritree.
@@ -8,24 +9,25 @@ import game.items.foods.YoungInheritreeFruit;
  * Created by
  * @author Choong Yu Xin
  */
-public class YoungInheritree extends Tree {
+public class YoungInheritree implements TreeState {
+    int youngInheritreeAge = 0;
+    private static final int matureAge = 5;
 
-
-    /**
-     * Constructor to create a YoungInheritree.
-     * It can drop young Inheritree fruits with a dropRate of 30.
-     */
-    public YoungInheritree() {
-        super('t', new YoungInheritreeFruit(), 30);
+    @Override
+    public void tick(Location location, Tree tree){
+        youngInheritreeAge++;
+        if(youngInheritreeAge >= matureAge){
+            tree.setTreeState(new OldInheritree());
+        }
     }
 
-    /**
-     * Method to make the tree grow mature.
-     *
-     * @return a new instance of the matured tree(OldInheritree)
-     */
     @Override
-    protected Tree mature() {
-        return new OldInheritree();
+    public DropFruitBehaviour getDropFruitBehaviour(){
+        return null;
+    }
+
+    @Override
+    public char getDisplayChar() {
+        return 'y';
     }
 }
