@@ -9,7 +9,7 @@ import game.behaviours.PickUpBehaviour;
 
 import java.util.List;
 
-import static utilities.Utility.generateRandomInt;
+import static game.utilities.Utility.generateRandomInt;
 
 /**
  * Constructor for the Alien Bug class

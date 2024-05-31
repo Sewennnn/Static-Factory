@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.actions.AttackAction;
 
-import static utilities.Utility.generateRandomInt;
+import static game.utilities.Utility.generateRandomInt;
 
 /**
  * Class representing a dragon slayer replica weapon

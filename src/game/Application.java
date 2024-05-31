@@ -1,8 +1,6 @@
 package game;
 
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
@@ -22,8 +20,8 @@ import game.items.LargeBolt;
 import game.items.MetalPipe;
 import game.items.foods.Gold;
 import game.items.foods.Pickles;
-import utilities.FancyMessage;
-import utilities.Map;
+import game.utilities.FancyMessage;
+import game.utilities.Map;
 
 /**
  * The main class to start the game.
@@ -69,6 +67,16 @@ public class Application {
         polymorphiaTravelMaps.put(refactorioMap.at(15, 6), "Refactorio");
 
         gameMap.at(15,5).setGround(new ComputerTerminal(polymorphiaTravelMaps));
+
+        HashMap<Location, String> refactorioTravelMaps = new HashMap<>();
+        refactorioTravelMaps.put(gameMap.at(15,6), "Polymorphia");
+        refactorioTravelMaps.put(parkingLotMap.at(3,3), "Parking Lot");
+        refactorioMap.at(15,5).setGround(new ComputerTerminal(refactorioTravelMaps));
+
+        HashMap<Location, String> parkingLotMaps = new HashMap<>();
+        parkingLotMaps.put(gameMap.at(15,6), "Polymorphia");
+        parkingLotMaps.put(refactorioMap.at(15,6), "Refactorio");
+        parkingLotMap.at(3,3).setGround(new ComputerTerminal(parkingLotMaps));
 
         gameMap.at(8,7).addItem(new Pickles());
 

@@ -1,7 +1,7 @@
 package game.grounds.spawner_grounds;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import utilities.Utility;
+import game.utilities.Utility;
 import game.enemies.Enemy;
 
 /**
