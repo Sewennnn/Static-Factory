@@ -37,7 +37,7 @@ public class Astley extends Item implements PrintableItem, Monologist {
      * initialized subscribed flag to true, and turns to 0
      */
     public Astley() {
-        super("Astley", 'z', true);
+        super("Astley, an AI device", 'z', true);
         this.printSuccessful = true;
         this.turns = 0;
         this.subscribed = true;

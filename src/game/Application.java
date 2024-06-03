@@ -69,7 +69,7 @@ public class Application {
 
 
         Player player = new Player("Intern", '@', 4);
-        player.addBalance(10000);
+        player.addBalance(51);
         world.addPlayer(player, gameMap.at(15, 6));
 
         HashMap<Location, String> polymorphiaTravelMaps = new HashMap<>();
