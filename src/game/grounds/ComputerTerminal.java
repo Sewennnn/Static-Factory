@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.PrintAction;
 import game.actions.TravelAction;
+import game.items.Astley;
 import game.items.DragonSlayerReplica;
 import game.items.PrintableItem;
 import game.items.Theseus;
@@ -24,7 +25,7 @@ import java.util.List;
  */
 public class ComputerTerminal extends Ground {
 
-    private final List<PrintableItem> printables = new ArrayList<>(Arrays.asList(new EnergyDrink(), new DragonSlayerReplica(), new ToiletPaperRoll(), new Theseus()));
+    private final List<PrintableItem> printables = new ArrayList<>(Arrays.asList(new EnergyDrink(), new DragonSlayerReplica(), new ToiletPaperRoll(), new Theseus(), new Astley()));
     private HashMap<Location, String> travelMaps;
 
     /**

@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Monologist;
-import game.Utility;
+import game.utilities.Utility;
 import game.actions.ConsummableAction;
 import game.actions.MonologueAction;
 
