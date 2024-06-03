@@ -6,8 +6,9 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.SellAction;
 import game.sellables.Sellable;
-import game.Utility;
+
 import game.actions.ConsummableAction;
+import game.utilities.Utility;
 
 /**
  * Class representing a pot of gold that an actor can pick up and consume.

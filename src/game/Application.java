@@ -16,6 +16,8 @@ import game.grounds.ComputerTerminal;
 import game.grounds.spawner_grounds.CraterAlienBug;
 import game.grounds.spawner_grounds.CraterSpider;
 import game.grounds.spawner_grounds.CraterSusAstro;
+import game.grounds.trees.Inheritree;
+import game.grounds.trees.Sprouttree;
 import game.grounds.trees.YoungInheritree;
 import game.sellables.LargeBolt;
 import game.sellables.MetalPipe;
@@ -40,15 +42,17 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new YoungInheritree());
+                new Wall(), new Floor(), new Puddle());
 
 
         GameMap gameMap = new GameMap(groundFactory, Map.POLYMORPHIA);
         GameMap parkingLotMap = new GameMap(groundFactory, Map.PARKING_LOT);
         GameMap refactorioMap = new GameMap(groundFactory, Map.REFACTORIO);
         world.addGameMap(gameMap);
-        gameMap.at(18,0).addActor(humanoid);
-        gameMap.at(9,12).addItem(pipe);
+        world.addGameMap(parkingLotMap);
+        world.addGameMap(refactorioMap);
+
+
         for (String line : FancyMessage.TITLE.split("\n")) {
             new Display().println(line);
             try {
@@ -63,7 +67,7 @@ public class Application {
         Player player = new Player("Intern", '@', 4);
         player.addBalance(10000);
         world.addPlayer(player, gameMap.at(15, 6));
-        player.addBalance(10000);
+
         HashMap<Location, String> polymorphiaTravelMaps = new HashMap<>();
         polymorphiaTravelMaps.put(parkingLotMap.at(3,3), "Parking Lot");
         polymorphiaTravelMaps.put(refactorioMap.at(15, 6), "Refactorio");
@@ -79,6 +83,12 @@ public class Application {
         parkingLotMaps.put(gameMap.at(15,6), "Polymorphia");
         parkingLotMaps.put(refactorioMap.at(15,6), "Refactorio");
         parkingLotMap.at(3,3).setGround(new ComputerTerminal(parkingLotMaps));
+
+        Humanoid humanoid = new Humanoid();
+        MetalPipe pipe = new MetalPipe();
+
+        gameMap.at(18,0).addActor(humanoid);
+        gameMap.at(9,12).addItem(pipe);
 
         gameMap.at(8,7).addItem(new Pickles());
 
@@ -96,6 +106,8 @@ public class Application {
 
         gameMap.at(15,9).addItem(new LargeBolt());
         gameMap.at(15,9).addItem(new Pickles());
+
+
 
         Inheritree inheritree = new Inheritree(new Sprouttree());
         gameMap.at(5, 5).setGround(inheritree);

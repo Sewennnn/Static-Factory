@@ -7,7 +7,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.SellAction;
 import game.sellables.Sellable;
-import game.Utility;
+import game.utilities.Utility;
+
 
 /**
  * Class representing a MetalSheet item.

@@ -8,7 +8,8 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actions.SellAction;
 import game.items.PrintableItem;
 import game.sellables.Sellable;
-import game.Utility;
+import game.utilities.Utility;
+
 
 import static game.utilities.Utility.generateRandomInt;
 
