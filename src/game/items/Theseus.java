@@ -8,31 +8,60 @@ import edu.monash.fit2099.engine.positions.NumberRange;
 import game.actions.TeleportAction;
 import game.utilities.Utility;
 
+/**
+ * The Theseus class represents a teleportation item in the game.
+ * It extends the Item class and implements PrintableItem and Teleportable interfaces.
+ * Theseus allows the actor to teleport to a random location within the current map.
+ * @author Choong Yu Xin
+ */
 public class Theseus extends Item implements PrintableItem, Teleportable{
 
     private static int CREDIT = 100;
     private boolean printSuccessful;
 
+    /**
+     * Constructs a Theseus item with a default name and display character.
+     * Initializes the printSuccessful flag to true.
+     */
     public Theseus(){
         super("THESEUS", '^', true);
         this.printSuccessful = true;
     }
 
+    /**
+     * Gets the credit cost of the Theseus item.
+     * @return the credit cost of the item.
+     */
     @Override
     public int getCredit() {
         return CREDIT;
     }
 
+    /**
+     * Gets the credit cost taken for purchasing the Theseus item.
+     * @return the credit cost taken for the item.
+     */
     @Override
     public int creditTaken() {
         return CREDIT;
     }
 
+    /**
+     * Checks if the item can be printed successfully.
+     *
+     * @return true if the item can be printed successfully, false otherwise.
+     */
     @Override
     public boolean getPrintSuccessful() {
         return this.printSuccessful;
     }
 
+    /**
+     * Prints a message indicating the result of the item purchase.
+     * If the owner has enough credits, the item is added to their inventory and their balance is deducted.
+     * @param owner the actor attempting to purchase the item.
+     * @return a message indicating the result of the purchase.
+     */
     @Override
     public String print(Actor owner) {
         String msg = "";
@@ -52,6 +81,12 @@ public class Theseus extends Item implements PrintableItem, Teleportable{
 
     }
 
+    /**
+     * Gets the list of allowable actions for the Theseus item at the specified location.
+     * Adds a teleport action if the item is present at the location.
+     * @param location the location to check for allowable actions.
+     * @return an action list containing the allowable actions for the item.
+     */
     @Override
     public ActionList allowableActions(Location location) {
         ActionList actionlist = new ActionList();
@@ -71,6 +106,12 @@ public class Theseus extends Item implements PrintableItem, Teleportable{
     }
 
 
+    /**
+     * Generates a message indicating the actor has arrived at a location after teleporting.
+     * @param actor the actor who teleported.
+     * @param location the location where the actor arrived.
+     * @return a message indicating the actor's arrival at the location.
+     */
     @Override
     public String isTeleportable(Actor actor, Location location) {
         String msg = actor.toString() + " arrived at " + location.toString() + " in current map" ;

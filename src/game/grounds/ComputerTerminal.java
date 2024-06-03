@@ -20,6 +20,7 @@ import java.util.List;
 
 /**
  * Class that represents a computer terminal that can be used to print PrintableItems
+ * @author Choong Yu Xin
  */
 public class ComputerTerminal extends Ground {
 
