@@ -1,20 +1,33 @@
-package game.items;
+package game.sellables;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.SellAction;
+import game.items.PrintableItem;
+import game.sellables.Sellable;
+import game.utilities.Utility;
 
-import static game.Utility.generateRandomInt;
+
+import static game.utilities.Utility.generateRandomInt;
 
 /**
  * Class representing toilet paper rolls that an actor can print using a computer terminal and can also be consumed by
  * the actor
  * Created by:
  * @author Choong Yu Xin
+ * Modified by:
+ * @author Tan Yu Jac
  */
-public class ToiletPaperRoll extends Item implements PrintableItem{
+public class ToiletPaperRoll extends Item implements PrintableItem, Sellable {
     private static final int ERRORRATE = 75;
     private static int CREDIT = 5;
     private boolean printSuccessful;
+    private static final int PRICE = 1;
+    private static final int SPECIAL_EVENT = 50;
+    private int balanceReceived;
 
     /**
      * Constructor for the toilet paper roll class
@@ -39,7 +52,7 @@ public class ToiletPaperRoll extends Item implements PrintableItem{
      */
     @Override
     public int creditTaken() {
-        if(ERRORRATE >= generateRandomInt(0, 101)){
+        if(ERRORRATE >= generateRandomInt(0, 100)){
             return 1;
         }
         return CREDIT;
@@ -76,5 +89,39 @@ public class ToiletPaperRoll extends Item implements PrintableItem{
 
         return msg;
 
+    }
+
+    /**
+     * ActionList of Actions that can be performed on the toilet paper roll
+     * @param owner the actor that owns the item
+     * @return ActionList of Actions that can be performed on the toilet paper roll
+     */
+    @Override
+    public ActionList allowableActions(Actor owner, Location location) {
+        ActionList actionList = new ActionList();
+        actionList.add(new SellAction(this));
+        return actionList;
+    }
+
+    /**
+     * Allows the toilet paper roll to be sold. if the special event is triggered, the player owning the toilet paper
+     * roll will be killed by the seller
+     * @param owner actor selling the toilet paper roll
+     * @param buyer actor buying the toiler paper roll
+     * @param map map that both actors are on
+     * @return a string representing the metal pipe being sold
+     */
+    @Override
+    public String sellItem(Actor owner, Actor buyer, GameMap map) {
+        if (Utility.generateRandomInt(0,100) < SPECIAL_EVENT){
+            System.out.println(owner.toString() + " has met their demise at the hands of " + buyer.toString());
+            return owner.unconscious(buyer, map);
+        }else{
+            owner.removeItemFromInventory(this);
+            buyer.addItemToInventory(this);
+            balanceReceived = PRICE;
+            owner.addBalance(balanceReceived);
+            return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
+        }
     }
 }

@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.actions.AttackAction;
 
-import static game.Utility.generateRandomInt;
+import static game.utilities.Utility.generateRandomInt;
 
 /**
  * Class representing a dragon slayer replica weapon
@@ -66,7 +66,7 @@ public class DragonSlayerReplica extends WeaponItem implements PrintableItem{
      */
     @Override
     public int creditTaken() {
-        if (ERRORRATE >= generateRandomInt(0, 101)) {
+        if (ERRORRATE >= generateRandomInt(0, 100)) {
             setPrintSuccessful(false);
 
         }

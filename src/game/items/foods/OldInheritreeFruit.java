@@ -5,25 +5,30 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.SellAction;
+import game.sellables.Sellable;
 import game.actions.ConsummableAction;
 
 /**
  * Class to create an old fruit from the YoungInheritree.
  * Created by:
  * @author Choong Yu Xin
+ * Modified by:
+ * @author Tan Yu Jac
  */
-public class OldInheritreeFruit extends Item implements Consummable {
+public class OldInheritreeFruit extends Item implements Consummable, Sellable {
 
     private final int HEALRATE = 2;
+    private static final int PRICE = 30;
 
-
+    private int balanceReceived;
     /**
      * Constructor to create an old Inheritree fruit.
      */
     public OldInheritreeFruit(){
         super("Old Inheritree Fruit", 'O', true);
-
-
     }
 
     /**
@@ -44,10 +49,26 @@ public class OldInheritreeFruit extends Item implements Consummable {
      * @return ActionList of Actions that can be performed on the old inheritree fruits
      */
     @Override
-    public ActionList allowableActions(Actor owner) {
+    public ActionList allowableActions(Actor owner, Location location) {
         ActionList actionList = new ActionList();
         actionList.add(new ConsummableAction(this));
+        actionList.add(new SellAction(this));
         return actionList;
+    }
 
+    /**
+     * Allows the old inheritree fruit to be sold
+     * @param owner owner of the old inheritree fruit
+     * @param buyer buyer of the old inheritree fruit
+     * @param map map that the actors are on
+     * @return a string representing the old inheritree fruit being sold
+     */
+    @Override
+    public String sellItem(Actor owner, Actor buyer, GameMap map){
+        owner.removeItemFromInventory(this);
+        buyer.addItemToInventory(this);
+        balanceReceived = PRICE;
+        owner.addBalance(balanceReceived);
+        return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
     }
 }

@@ -3,16 +3,25 @@ package game.items.foods;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.actions.SellAction;
+import game.sellables.Sellable;
+
 import game.actions.ConsummableAction;
-import game.items.foods.Consummable;
+import game.utilities.Utility;
 
 /**
  * Class representing a pot of gold that an actor can pick up and consume.
  * Extends the Item abstract class and implements the Consummable interface
  * Created by:
  * @author Liong Kah Yee
+ * Modified by:
+ * @author Tan Yu Jac
  */
-public class Gold extends Item implements Consummable {
+public class Gold extends Item implements Consummable, Sellable {
+    private static final int PRICE = 500;
+    private static final int SPECIAL_EVENT = 25;
+    private int balanceReceived;
     /**
      * Constructor for the pot of gold
      */
@@ -41,8 +50,29 @@ public class Gold extends Item implements Consummable {
     public ActionList allowableActions(Actor owner) {
         ActionList actionList = new ActionList();
         actionList.add(new ConsummableAction(this));
+        actionList.add(new SellAction(this));
         return actionList;
 
     }
 
+    /**
+     * Allows the pot of gold to be sold. if the special event is triggered, the gold will be taken from the
+     * player without paying the player.
+     * @param owner owner of the pot of gold
+     * @param buyer buyer of the pot of gold
+     * @param map map that the actors are on
+     * @return a string representing the pot of gold being sold
+     */
+    @Override
+    public String sellItem(Actor owner, Actor buyer, GameMap map) {
+        owner.removeItemFromInventory(this);
+        buyer.addItemToInventory(this);
+        if (Utility.generateRandomInt(0,100) < SPECIAL_EVENT){
+            balanceReceived = PRICE - PRICE;
+        }else{
+            balanceReceived = PRICE;
+        }
+        owner.addBalance(balanceReceived);
+        return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
+    }
 }
