@@ -25,7 +25,8 @@ public class Map {
 
 
     public static List<String> PARKING_LOT =
-            Arrays.asList(".......",
+            Arrays.asList(
+                    ".......",
                     ".#####.",
                     ".#___#.",
                     ".#___#.",
@@ -37,7 +38,8 @@ public class Map {
                     ".......");
 
     public static List<String> REFACTORIO =
-            Arrays.asList("..........................~~~~",
+            Arrays.asList(
+                    "..........................~~~~",
                     "..........................~~~~",
                     "..........................~~~~",
                     "~..........................~..",

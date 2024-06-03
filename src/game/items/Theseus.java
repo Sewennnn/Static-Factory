@@ -55,6 +55,7 @@ public class Theseus extends Item implements PrintableItem, Teleportable{
     @Override
     public ActionList allowableActions(Location location) {
         ActionList actionlist = new ActionList();
+
         if (location.getItems().contains(this)){
             NumberRange x_range = location.map().getXRange();
             NumberRange y_range = location.map().getYRange();
