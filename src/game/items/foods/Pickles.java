@@ -10,7 +10,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actions.SellAction;
 import game.sellables.Sellable;
 import game.actions.ConsummableAction;
-import game.Utility;
+import game.utilities.Utility;
 
 /**
  * Class that represents a jar of pickles that can be picked up by an item and consumed by the actor

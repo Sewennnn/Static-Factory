@@ -8,10 +8,9 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import game.actions.ConsummableAction;
 import game.items.PrintableItem;
-import game.items.foods.Consummable;
 
 
-import static game.Utility.generateRandomInt;
+import static game.utilities.Utility.generateRandomInt;
 
 /**
  * Class representing an energy drink that an actor can print using a computer terminal and can also be consumed by the

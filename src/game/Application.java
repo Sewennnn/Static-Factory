@@ -1,11 +1,11 @@
 package game;
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.HashMap;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.grounds.normal_grounds.Dirt;
@@ -21,6 +21,8 @@ import game.sellables.LargeBolt;
 import game.sellables.MetalPipe;
 import game.items.foods.Gold;
 import game.items.foods.Pickles;
+import game.utilities.FancyMessage;
+import game.utilities.Map;
 
 /**
  * The main class to start the game.
@@ -38,26 +40,12 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new ComputerTerminal());
+                new Wall(), new Floor(), new Puddle(), new YoungInheritree());
 
-        List<String> map = Arrays.asList(
-                "...~~~~.........~~~...........",
-                "...~~~~.......................",
-                "...~~~........................",
-                "..............................",
-                ".............#####............",
-                ".............#_=_#...........~",
-                ".............#___#..........~~",
-                ".............##_##.........~~~",
-                ".................~~........~~~",
-                "................~~~~.......~~~",
-                ".............~~~~~~~........~~",
-                "......~.....~~~~~~~~.........~",
-                ".....~~~...~~~~~~~~~..........",
-                ".....~~~~~~~~~~~~~~~~........~",
-                ".....~~~~~~~~~~~~~~~~~~~....~~");
 
-        GameMap gameMap = new GameMap(groundFactory, map);
+        GameMap gameMap = new GameMap(groundFactory, Map.POLYMORPHIA);
+        GameMap parkingLotMap = new GameMap(groundFactory, Map.PARKING_LOT);
+        GameMap refactorioMap = new GameMap(groundFactory, Map.REFACTORIO);
         world.addGameMap(gameMap);
         gameMap.at(18,0).addActor(humanoid);
         gameMap.at(9,12).addItem(pipe);
@@ -71,9 +59,26 @@ public class Application {
         }
 
 
+
         Player player = new Player("Intern", '@', 4);
         player.addBalance(10000);
         world.addPlayer(player, gameMap.at(15, 6));
+        player.addBalance(10000);
+        HashMap<Location, String> polymorphiaTravelMaps = new HashMap<>();
+        polymorphiaTravelMaps.put(parkingLotMap.at(3,3), "Parking Lot");
+        polymorphiaTravelMaps.put(refactorioMap.at(15, 6), "Refactorio");
+
+        gameMap.at(15,5).setGround(new ComputerTerminal(polymorphiaTravelMaps));
+
+        HashMap<Location, String> refactorioTravelMaps = new HashMap<>();
+        refactorioTravelMaps.put(gameMap.at(15,6), "Polymorphia");
+        refactorioTravelMaps.put(parkingLotMap.at(3,3), "Parking Lot");
+        refactorioMap.at(15,5).setGround(new ComputerTerminal(refactorioTravelMaps));
+
+        HashMap<Location, String> parkingLotMaps = new HashMap<>();
+        parkingLotMaps.put(gameMap.at(15,6), "Polymorphia");
+        parkingLotMaps.put(refactorioMap.at(15,6), "Refactorio");
+        parkingLotMap.at(3,3).setGround(new ComputerTerminal(parkingLotMaps));
 
         gameMap.at(8,7).addItem(new Pickles());
 

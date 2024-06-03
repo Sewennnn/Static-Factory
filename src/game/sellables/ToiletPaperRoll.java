@@ -10,7 +10,7 @@ import game.items.PrintableItem;
 import game.sellables.Sellable;
 import game.Utility;
 
-import static game.Utility.generateRandomInt;
+import static game.utilities.Utility.generateRandomInt;
 
 /**
  * Class representing toilet paper rolls that an actor can print using a computer terminal and can also be consumed by
