@@ -17,12 +17,14 @@ import static game.Utility.generateRandomInt;
  * the actor
  * Created by:
  * @author Choong Yu Xin
+ * Modified by:
+ * @author Tan Yu Jac
  */
 public class ToiletPaperRoll extends Item implements PrintableItem, Sellable {
     private static final int ERRORRATE = 75;
     private static int CREDIT = 5;
     private boolean printSuccessful;
-    private final int PRICE = 1;
+    private static final int PRICE = 1;
     private static final int SPECIAL_EVENT = 50;
     private int balanceReceived;
 

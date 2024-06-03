@@ -12,10 +12,12 @@ import game.actions.AttackAction;
 /**
  * Class representing a MetalPipe weapon item.
  * Created by:
- * @author
+ * @author Liong Kah Yee
+ * Modified by:
+ * @author Tan Yu Jac
  */
 public class MetalPipe extends WeaponItem implements Sellable {
-    private final int PRICE = 35;
+    private static final int PRICE = 35;
     private int balanceReceived;
     /**
      * Constructor to create a MetalPipe weapon item.

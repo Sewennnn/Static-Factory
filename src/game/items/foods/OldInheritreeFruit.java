@@ -15,11 +15,13 @@ import game.actions.ConsummableAction;
  * Class to create an old fruit from the YoungInheritree.
  * Created by:
  * @author Choong Yu Xin
+ * Modified by:
+ * @author Tan Yu Jac
  */
 public class OldInheritreeFruit extends Item implements Consummable, Sellable {
 
     private final int HEALRATE = 2;
-    private final int PRICE = 30;
+    private static final int PRICE = 30;
 
     private int balanceReceived;
     /**
@@ -40,8 +42,6 @@ public class OldInheritreeFruit extends Item implements Consummable, Sellable {
         owner.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, HEALRATE);
         return "Player eats " + this.toString() + "and gains " + HEALRATE + " hp";
     }
-
-
 
     /**
      * ActionList of Actions that can be performed on the old inheritree fruits

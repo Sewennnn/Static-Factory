@@ -15,10 +15,12 @@ import game.Utility;
  * Class that represents a jar of pickles that can be picked up by an item and consumed by the actor
  * Created by:
  * @author Choong Yu Xin
+ * Modified by:
+ * @author Tan Yu Jac
  */
 public class Pickles extends Item implements Consummable, Sellable {
     private static final int HEALRATE = 1;
-    private final int PRICE = 25;
+    private static final int PRICE = 25;
     private static final int SPECIAL_EVENT = 50;
     private int balanceReceived;
 

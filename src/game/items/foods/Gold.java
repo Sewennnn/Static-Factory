@@ -14,9 +14,11 @@ import game.actions.ConsummableAction;
  * Extends the Item abstract class and implements the Consummable interface
  * Created by:
  * @author Liong Kah Yee
+ * Modified by:
+ * @author Tan Yu Jac
  */
 public class Gold extends Item implements Consummable, Sellable {
-    private final int PRICE = 500;
+    private static final int PRICE = 500;
     private static final int SPECIAL_EVENT = 25;
     private int balanceReceived;
     /**

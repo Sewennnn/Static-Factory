@@ -12,10 +12,12 @@ import game.Utility;
 /**
  * Class representing a MetalSheet item.
  * Created by:
- * @author
+ * @author Liong Kah Yee
+ * Modified by:
+ * @author Tan Yu Jac
  */
 public class MetalSheet extends Item implements Sellable {
-    private final int PRICE = 20;
+    private static final int PRICE = 20;
     private static final int SPECIAL_EVENT = 60;
     private int balanceReceived;
     /**

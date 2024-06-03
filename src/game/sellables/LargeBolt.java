@@ -12,10 +12,12 @@ import game.sellables.Sellable;
 /**
  * Class to create a large bolt item.
  * Created by:
- * @author
+ * @author Liong Kah Yee
+ * Modified by:
+ * @author Tan Yu Jac
  */
 public class LargeBolt extends Item implements Sellable {
-    private final int PRICE = 25;
+    private static final int PRICE = 25;
     private int balanceReceived;
 
     /**
