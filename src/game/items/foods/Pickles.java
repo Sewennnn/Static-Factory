@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.SellAction;
 import game.sellables.Sellable;
 import game.actions.ConsummableAction;
@@ -57,7 +58,7 @@ public class Pickles extends Item implements Consummable, Sellable {
      * @return ActionList of Actions that can be performed on the jar of pickles
      */
     @Override
-    public ActionList allowableActions(Actor owner) {
+    public ActionList allowableActions(Actor owner, Location location) {
         ActionList actionList = new ActionList();
         actionList.add(new ConsummableAction(this));
         actionList.add(new SellAction(this));
