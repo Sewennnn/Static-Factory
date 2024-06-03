@@ -25,3 +25,6 @@ game.grounds.spawner_grounds
 game.grounds.trees
 game.items
 game.items.foods
+game.monologues
+game.sellables
+game.utilities
