@@ -18,7 +18,7 @@ import game.grounds.ComputerTerminal;
 import game.grounds.spawner_grounds.CraterAlienBug;
 import game.grounds.spawner_grounds.CraterSpider;
 import game.grounds.spawner_grounds.CraterSusAstro;
-import game.grounds.trees.YoungInheritree;
+import game.grounds.trees.*;
 import game.items.LargeBolt;
 import game.items.MetalPipe;
 import game.items.foods.Gold;
@@ -39,12 +39,12 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new ComputerTerminal(), new YoungInheritree());
+                new Wall(), new Floor(), new Puddle(), new ComputerTerminal());
 
         List<String> map = Arrays.asList(
                 "...~~~~.........~~~...........",
                 "...~~~~.......................",
-                "...~~~...................t....",
+                "...~~~........................",
                 "..............................",
                 ".............#####............",
                 ".............#_=_#...........~",
@@ -91,8 +91,8 @@ public class Application {
         gameMap.at(15,9).addItem(new LargeBolt());
         gameMap.at(15,9).addItem(new Pickles());
 
-
-
+        Inheritree inheritree = new Inheritree(new Sprouttree());
+        gameMap.at(5, 5).setGround(inheritree);
 
         world.run();
     }
