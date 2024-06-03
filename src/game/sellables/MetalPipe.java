@@ -40,6 +40,13 @@ public class MetalPipe extends WeaponItem implements Sellable {
         return actionList;
     }
 
+    /**
+     * Allows the metal pipe to be sold.
+     * @param owner actor selling the metal pipe
+     * @param buyer actor buying the metal pipe
+     * @param map map where both actors are on
+     * @return a string representing the metal pipe being sold
+     */
     @Override
     public String sellItem(Actor owner, Actor buyer, GameMap map) {
         owner.removeItemFromInventory(this);

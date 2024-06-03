@@ -41,14 +41,7 @@ public class OldInheritreeFruit extends Item implements Consummable, Sellable {
         return "Player eats " + this.toString() + "and gains " + HEALRATE + " hp";
     }
 
-    @Override
-    public String sellItem(Actor owner, Actor buyer, GameMap map){
-        owner.removeItemFromInventory(this);
-        buyer.addItemToInventory(this);
-        balanceReceived = PRICE;
-        owner.addBalance(balanceReceived);
-        return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
-    }
+
 
     /**
      * ActionList of Actions that can be performed on the old inheritree fruits
@@ -61,5 +54,21 @@ public class OldInheritreeFruit extends Item implements Consummable, Sellable {
         actionList.add(new ConsummableAction(this));
         actionList.add(new SellAction(this));
         return actionList;
+    }
+
+    /**
+     * Allows the old inheritree fruit to be sold
+     * @param owner owner of the old inheritree fruit
+     * @param buyer buyer of the old inheritree fruit
+     * @param map map that the actors are on
+     * @return a string representing the old inheritree fruit being sold
+     */
+    @Override
+    public String sellItem(Actor owner, Actor buyer, GameMap map){
+        owner.removeItemFromInventory(this);
+        buyer.addItemToInventory(this);
+        balanceReceived = PRICE;
+        owner.addBalance(balanceReceived);
+        return owner.toString() + " sells " + this + " for " + balanceReceived + " credits";
     }
 }

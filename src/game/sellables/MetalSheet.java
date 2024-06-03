@@ -25,6 +25,11 @@ public class MetalSheet extends Item implements Sellable {
         super("sheet", '%', true);
     }
 
+    /**
+     * ActionList of Actions that can be performed on the metal sheet
+     * @param owner the actor that owns the item
+     * @return ActionList of Actions that can be performed on the metal sheet
+     */
     @Override
     public ActionList allowableActions(Actor owner, Location location) {
         ActionList actionList = new ActionList();
@@ -32,6 +37,14 @@ public class MetalSheet extends Item implements Sellable {
         return actionList;
     }
 
+    /**
+     * Allows the metal sheet to be sold. if the special event is triggered, the seller will only be paid half the price
+     * of the metal pipe
+     * @param owner actor selling the metal pipe
+     * @param buyer actor buying the metal pipe
+     * @param map map that both actors are on
+     * @return a string representing the metal sheet being sold
+     */
     @Override
     public String sellItem(Actor owner, Actor buyer, GameMap map) {
         owner.removeItemFromInventory(this);

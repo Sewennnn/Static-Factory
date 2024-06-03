@@ -5,7 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 /**
  * Interface representing a consummable item.
  * Created by
- * @author
+ * @author Choong Yu Xin, Liong Kah Yee
  */
 public interface Consummable {
 

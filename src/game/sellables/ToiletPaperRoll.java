@@ -88,6 +88,11 @@ public class ToiletPaperRoll extends Item implements PrintableItem, Sellable {
 
     }
 
+    /**
+     * ActionList of Actions that can be performed on the toilet paper roll
+     * @param owner the actor that owns the item
+     * @return ActionList of Actions that can be performed on the toilet paper roll
+     */
     @Override
     public ActionList allowableActions(Actor owner, Location location) {
         ActionList actionList = new ActionList();
@@ -95,9 +100,18 @@ public class ToiletPaperRoll extends Item implements PrintableItem, Sellable {
         return actionList;
     }
 
+    /**
+     * Allows the toilet paper roll to be sold. if the special event is triggered, the player owning the toilet paper
+     * roll will be killed by the seller
+     * @param owner actor selling the toilet paper roll
+     * @param buyer actor buying the toiler paper roll
+     * @param map map that both actors are on
+     * @return a string representing the metal pipe being sold
+     */
     @Override
     public String sellItem(Actor owner, Actor buyer, GameMap map) {
         if (Utility.generateRandomInt(0,100) < SPECIAL_EVENT){
+            System.out.println(owner.toString() + " has met their demise at the hands of " + buyer.toString());
             return owner.unconscious(buyer, map);
         }else{
             owner.removeItemFromInventory(this);

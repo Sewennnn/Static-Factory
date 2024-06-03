@@ -25,6 +25,11 @@ public class LargeBolt extends Item implements Sellable {
         super("bolt", '+', true);
     }
 
+    /**
+     * ActionList of Actions that can be performed on the large bolt
+     * @param owner the actor that owns the item
+     * @return ActionList of Actions that can be performed on the large bolt
+     */
     @Override
     public ActionList allowableActions(Actor owner, Location location) {
         ActionList actionList = new ActionList();
@@ -32,6 +37,13 @@ public class LargeBolt extends Item implements Sellable {
         return actionList;
     }
 
+    /**
+     * Allows the large bolt to be sold
+     * @param owner actor selling the large bolt
+     * @param buyer actor buying the large bolt
+     * @param map map that the actors are on
+     * @return a string representing the large bolt being sold
+     */
     @Override
     public String sellItem(Actor owner, Actor buyer, GameMap map) {
         owner.removeItemFromInventory(this);

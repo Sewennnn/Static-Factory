@@ -60,16 +60,22 @@ public class Pickles extends Item implements Consummable, Sellable {
         actionList.add(new ConsummableAction(this));
         actionList.add(new SellAction(this));
         return actionList;
-
     }
 
+    /**
+     * Allows the jar of pickles to be sold. if the special event is triggered, the player will be paid double the price
+     * of the jar of pickles
+     * @param owner actor selling the jar of pickles
+     * @param buyer actor buying the jar of pickles
+     * @param map map that the actors are on
+     * @return a string representing the jar of pickles being sold
+     */
     @Override
     public String sellItem(Actor owner, Actor buyer, GameMap map) {
         owner.removeItemFromInventory(this);
         buyer.addItemToInventory(this);
         if (Utility.generateRandomInt(0,100) < SPECIAL_EVENT){
             balanceReceived = PRICE * 2;
-
         }else{
             balanceReceived = PRICE;
         }
