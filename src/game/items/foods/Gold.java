@@ -55,8 +55,8 @@ public class Gold extends Item implements Consummable, Sellable {
     /**
      * Allows the pot of gold to be sold. if the special event is triggered, the gold will be taken from the
      * player without paying the player.
-     * @param owner owner of the old inheritree fruit
-     * @param buyer buyer of the old inheritree fruit
+     * @param owner owner of the pot of gold
+     * @param buyer buyer of the pot of gold
      * @param map map that the actors are on
      * @return a string representing the pot of gold being sold
      */
