@@ -38,13 +38,12 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new ComputerTerminal(), new YoungInheritree());
-        Humanoid humanoid = new Humanoid();
-        WeaponItem pipe = new MetalPipe();
+                new Wall(), new Floor(), new Puddle(), new ComputerTerminal());
+
         List<String> map = Arrays.asList(
                 "...~~~~.........~~~...........",
                 "...~~~~.......................",
-                "...~~~...................t....",
+                "...~~~........................",
                 "..............................",
                 ".............#####............",
                 ".............#_=_#...........~",
@@ -93,8 +92,8 @@ public class Application {
         gameMap.at(15,9).addItem(new LargeBolt());
         gameMap.at(15,9).addItem(new Pickles());
 
-
-
+        Inheritree inheritree = new Inheritree(new Sprouttree());
+        gameMap.at(5, 5).setGround(inheritree);
 
         world.run();
     }
