@@ -21,10 +21,6 @@ public class OldInheritree implements TreeState {
     }
 
     @Override
-    public DropFruitBehaviour getDropFruitBehaviour(){
-        return dropFruitBehaviour;
-    }
-    @Override
     public char getDisplayChar() {
         return 'T';
     }

@@ -1,7 +1,6 @@
 package game.grounds.trees;
 
 import edu.monash.fit2099.engine.positions.Location;
-import game.behaviours.DropFruitBehaviour;
 
 /**
  * Class to create a young Inheritree.
@@ -19,11 +18,6 @@ public class YoungInheritree implements TreeState {
         if(youngInheritreeAge >= matureAge){
             tree.setTreeState(new OldInheritree());
         }
-    }
-
-    @Override
-    public DropFruitBehaviour getDropFruitBehaviour(){
-        return null;
     }
 
     @Override

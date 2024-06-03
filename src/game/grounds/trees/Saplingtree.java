@@ -21,10 +21,6 @@ public class Saplingtree implements TreeState{
             dropFruitBehaviour.dropFruit(location, fruit, dropFruitRate);
         }
     }
-    @Override
-    public DropFruitBehaviour getDropFruitBehaviour() {
-        return dropFruitBehaviour;
-    }
 
     @Override
     public char getDisplayChar() {
