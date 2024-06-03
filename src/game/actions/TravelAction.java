@@ -21,13 +21,6 @@ public class TravelAction extends MoveActorAction {
     @Override
     public String execute(Actor actor, GameMap map) {
         if(moveToLocation.containsAnActor()){
-            for (Exit exit : moveToLocation.getExits()){
-                Location destination = exit.getDestination();
-                if(!destination.containsAnActor() && destination.canActorEnter(actor)){
-                    map.moveActor(actor, destination);
-                    return menuDescription(actor);
-                }
-            }
             return "There is an obstruction at the teleport site, failed to teleport, please try again!";
         }
         map.moveActor(actor, moveToLocation);

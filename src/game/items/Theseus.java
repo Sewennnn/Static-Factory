@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.positions.NumberRange;
 import game.actions.TeleportAction;
 import game.utilities.Utility;
 
-public class Theseus extends Item implements PrintableItem{
+public class Theseus extends Item implements PrintableItem, Teleportable{
 
     private static int CREDIT = 100;
     private boolean printSuccessful;
@@ -70,4 +70,9 @@ public class Theseus extends Item implements PrintableItem{
     }
 
 
+    @Override
+    public String isTeleportable(Actor actor, Location location) {
+        String msg = actor.toString() + " arrived at " + location.toString() + " in current map" ;
+        return msg;
+    }
 }

@@ -6,19 +6,20 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.items.Teleportable;
 
 public class TeleportAction extends MoveActorAction {
 
-    private Item item;
+    private Teleportable teleportable;
 
     private Location moveToLocation;
     private String destination;
 
-    public TeleportAction(Location moveToLocation, String direction, Item item) {
+    public TeleportAction(Location moveToLocation, String direction, Teleportable teleportable) {
         super(moveToLocation, direction);
         this.moveToLocation = moveToLocation;
         this.destination = direction;
-        this.item = item;
+        this.teleportable = teleportable;
 
     }
 
@@ -26,22 +27,16 @@ public class TeleportAction extends MoveActorAction {
     public String execute(Actor actor, GameMap map) {
 
         if(moveToLocation.containsAnActor()){
-//            for (Exit exit : moveToLocation.getExits()){
-//                Location destination = exit.getDestination();
-//                if(!destination.containsAnActor() && destination.canActorEnter(actor)){
-//                    map.moveActor(actor, destination);
-//                    return menuDescription(actor);
-//                }
-//            }
+
             return "There is an obstruction at the teleport site, failed to teleport, please try again!";
         }
         map.moveActor(actor, moveToLocation);
-        return menuDescription(actor);
+        return this.teleportable.isTeleportable(actor, moveToLocation);
     }
 
     @Override
     public String menuDescription(Actor actor) {
-        String msg = "Teleport with " + item.toString();
+        String msg = "Teleport with " + this.teleportable.toString();
         return msg;
     }
 }
