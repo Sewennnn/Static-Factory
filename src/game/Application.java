@@ -85,11 +85,12 @@ public class Application {
         parkingLotMaps.put(gameMap.at(15,6), "Polymorphia");
         parkingLotMaps.put(refactorioMap.at(15,6), "Refactorio");
         parkingLotMap.at(3,3).setGround(new ComputerTerminal(parkingLotMaps));
-
         Humanoid humanoid = new Humanoid();
+
+        parkingLotMap.at(3,7).addActor(humanoid);
+
         MetalPipe pipe = new MetalPipe();
 
-        gameMap.at(18,0).addActor(humanoid);
         gameMap.at(9,12).addItem(pipe);
 
         gameMap.at(8,7).addItem(new Pickles());
