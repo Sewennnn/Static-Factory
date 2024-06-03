@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
+import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.grounds.normal_grounds.Dirt;
 import game.grounds.normal_grounds.Floor;
 import game.grounds.consummable_grounds.Puddle;
@@ -16,8 +17,8 @@ import game.grounds.spawner_grounds.CraterAlienBug;
 import game.grounds.spawner_grounds.CraterSpider;
 import game.grounds.spawner_grounds.CraterSusAstro;
 import game.grounds.trees.YoungInheritree;
-import game.items.LargeBolt;
-import game.items.MetalPipe;
+import game.sellables.LargeBolt;
+import game.sellables.MetalPipe;
 import game.items.foods.Gold;
 import game.items.foods.Pickles;
 import game.utilities.FancyMessage;
@@ -25,7 +26,8 @@ import game.utilities.Map;
 
 /**
  * The main class to start the game.
- * Created by:
+ * Created by:c
+ *
  * @author Adrian Kristanto
  * Modified by:
  *
@@ -45,9 +47,8 @@ public class Application {
         GameMap parkingLotMap = new GameMap(groundFactory, Map.PARKING_LOT);
         GameMap refactorioMap = new GameMap(groundFactory, Map.REFACTORIO);
         world.addGameMap(gameMap);
-        world.addGameMap(parkingLotMap);
-        world.addGameMap(refactorioMap);
-
+        gameMap.at(18,0).addActor(humanoid);
+        gameMap.at(9,12).addItem(pipe);
         for (String line : FancyMessage.TITLE.split("\n")) {
             new Display().println(line);
             try {
@@ -60,6 +61,7 @@ public class Application {
 
 
         Player player = new Player("Intern", '@', 4);
+        player.addBalance(10000);
         world.addPlayer(player, gameMap.at(15, 6));
         player.addBalance(10000);
         HashMap<Location, String> polymorphiaTravelMaps = new HashMap<>();
@@ -95,8 +97,8 @@ public class Application {
         gameMap.at(15,9).addItem(new LargeBolt());
         gameMap.at(15,9).addItem(new Pickles());
 
-
-
+        Inheritree inheritree = new Inheritree(new Sprouttree());
+        gameMap.at(5, 5).setGround(inheritree);
 
         world.run();
     }

@@ -66,7 +66,7 @@ public class DragonSlayerReplica extends WeaponItem implements PrintableItem{
      */
     @Override
     public int creditTaken() {
-        if (ERRORRATE >= generateRandomInt(0, 101)) {
+        if (ERRORRATE >= generateRandomInt(0, 100)) {
             setPrintSuccessful(false);
 
         }

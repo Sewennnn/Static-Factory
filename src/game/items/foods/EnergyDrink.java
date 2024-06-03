@@ -54,7 +54,7 @@ public class EnergyDrink extends Item implements PrintableItem, Consummable {
     @Override
     public int creditTaken(){
 
-        if (ERRORRATE >= generateRandomInt(0, 101)) {
+        if (ERRORRATE >= generateRandomInt(0, 100)) {
             return (CREDIT * 2);
 
         }
