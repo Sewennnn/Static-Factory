@@ -45,6 +45,8 @@ public class Application {
                 new Wall(), new Floor(), new Puddle());
 
 
+
+
         GameMap gameMap = new GameMap(groundFactory, Map.POLYMORPHIA);
         GameMap parkingLotMap = new GameMap(groundFactory, Map.PARKING_LOT);
         GameMap refactorioMap = new GameMap(groundFactory, Map.REFACTORIO);
