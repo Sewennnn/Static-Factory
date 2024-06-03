@@ -16,7 +16,9 @@ import game.grounds.ComputerTerminal;
 import game.grounds.spawner_grounds.CraterAlienBug;
 import game.grounds.spawner_grounds.CraterSpider;
 import game.grounds.spawner_grounds.CraterSusAstro;
+import game.grounds.trees.*;
 import game.grounds.trees.Inheritree;
+import game.grounds.trees.Saplingtree;
 import game.grounds.trees.Sprouttree;
 import game.grounds.trees.YoungInheritree;
 import game.sellables.LargeBolt;
@@ -109,10 +111,10 @@ public class Application {
         gameMap.at(15,9).addItem(new LargeBolt());
         gameMap.at(15,9).addItem(new Pickles());
 
-
-
         Inheritree inheritree = new Inheritree(new Sprouttree());
         gameMap.at(5, 5).setGround(inheritree);
+        refactorioMap.at(5,5).setGround(inheritree);
+        refactorioMap.at(3,7).setGround(inheritree);
 
         world.run();
     }
