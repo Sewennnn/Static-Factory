@@ -50,10 +50,10 @@ public class Application {
 
 
         GameMap gameMap = new GameMap(groundFactory, Map.POLYMORPHIA);
-        GameMap parkingLotMap = new GameMap(groundFactory, Map.PARKING_LOT);
+        GameMap staticFactoryMap = new GameMap(groundFactory, Map.STATIC_FACTORY);
         GameMap refactorioMap = new GameMap(groundFactory, Map.REFACTORIO);
         world.addGameMap(gameMap);
-        world.addGameMap(parkingLotMap);
+        world.addGameMap(staticFactoryMap);
         world.addGameMap(refactorioMap);
 
 
@@ -67,29 +67,29 @@ public class Application {
         }
 
 
-
         Player player = new Player("Intern", '@', 4);
-        player.addBalance(51);
         world.addPlayer(player, gameMap.at(15, 6));
+        player.addBalance(101);
 
         HashMap<Location, String> polymorphiaTravelMaps = new HashMap<>();
-        polymorphiaTravelMaps.put(parkingLotMap.at(3,3), "Parking Lot");
+        polymorphiaTravelMaps.put(staticFactoryMap.at(3,3), "The Static Factory");
         polymorphiaTravelMaps.put(refactorioMap.at(15, 6), "Refactorio");
 
         gameMap.at(15,5).setGround(new ComputerTerminal(polymorphiaTravelMaps));
 
         HashMap<Location, String> refactorioTravelMaps = new HashMap<>();
         refactorioTravelMaps.put(gameMap.at(15,6), "Polymorphia");
-        refactorioTravelMaps.put(parkingLotMap.at(3,3), "Parking Lot");
+        refactorioTravelMaps.put(staticFactoryMap.at(3,3), "Parking Lot");
         refactorioMap.at(15,5).setGround(new ComputerTerminal(refactorioTravelMaps));
 
         HashMap<Location, String> parkingLotMaps = new HashMap<>();
         parkingLotMaps.put(gameMap.at(15,6), "Polymorphia");
         parkingLotMaps.put(refactorioMap.at(15,6), "Refactorio");
-        parkingLotMap.at(3,3).setGround(new ComputerTerminal(parkingLotMaps));
+        staticFactoryMap.at(3,2).setGround(new ComputerTerminal(parkingLotMaps));
+
         Humanoid humanoid = new Humanoid();
 
-        parkingLotMap.at(3,7).addActor(humanoid);
+        staticFactoryMap.at(3,7).addActor(humanoid);
 
         MetalPipe pipe = new MetalPipe();
 
@@ -108,14 +108,15 @@ public class Application {
 
 
         gameMap.at(15,9).addItem(new MetalPipe());
+        gameMap.at(16, 10).addItem(new Gold());
 
         gameMap.at(15,9).addItem(new LargeBolt());
         gameMap.at(15,9).addItem(new Pickles());
 
         Inheritree inheritree = new Inheritree(new Sprouttree());
         gameMap.at(5, 5).setGround(inheritree);
-        refactorioMap.at(5,5).setGround(inheritree);
-        refactorioMap.at(3,7).setGround(inheritree);
+        Inheritree inheritree2 = new Inheritree(new Sprouttree());
+        refactorioMap.at(5,5).setGround(inheritree2);
 
         world.run();
     }

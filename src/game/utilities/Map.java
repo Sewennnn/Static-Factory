@@ -38,7 +38,7 @@ public class Map {
      * The map for the parking lot area.
      * Each string in the list represents a row in the map, with different characters indicating different types of ground.
      */
-    public static List<String> PARKING_LOT =
+    public static List<String> STATIC_FACTORY =
             Arrays.asList(
                     ".......",
                     ".#####.",
