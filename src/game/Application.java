@@ -114,8 +114,8 @@ public class Application {
 
         Inheritree inheritree = new Inheritree(new Sprouttree());
         gameMap.at(5, 5).setGround(inheritree);
-        refactorioMap.at(5,5).setGround(inheritree);
-        refactorioMap.at(3,7).setGround(inheritree);
+        Inheritree inheritree2 = new Inheritree(new Sprouttree());
+        refactorioMap.at(5,5).setGround(inheritree2);
 
         world.run();
     }
