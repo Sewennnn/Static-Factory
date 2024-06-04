@@ -42,6 +42,7 @@ public class SellAction extends Action {
                 }
             }
         }
+        return null;
     }
 
     /**
