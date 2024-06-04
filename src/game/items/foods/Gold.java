@@ -4,11 +4,14 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.SellAction;
 import game.sellables.Sellable;
 
 import game.actions.ConsummableAction;
 import game.utilities.Utility;
+
+import static game.Status.CAN_SELL_TO;
 
 /**
  * Class representing a pot of gold that an actor can pick up and consume.
@@ -50,9 +53,24 @@ public class Gold extends Item implements Consummable, Sellable {
     public ActionList allowableActions(Actor owner) {
         ActionList actionList = new ActionList();
         actionList.add(new ConsummableAction(this));
-        actionList.add(new SellAction(this));
         return actionList;
 
+    }
+
+    /**
+     * ActionList of actions that can be performed on the pot of gold
+     * @param otherActor the actor that owns the item
+     * @param location the location that the actor are on
+     * @return an ActionList of actions that the pot of gold can perform
+     */
+    @Override
+    public ActionList allowableActions(Actor otherActor, Location location){
+        ActionList actionList = new ActionList();
+        actionList.add(new ConsummableAction(this));
+        if (otherActor.hasCapability(CAN_SELL_TO)){
+            actionList.add(new SellAction(this));
+        }
+        return actionList;
     }
 
     /**

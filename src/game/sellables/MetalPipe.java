@@ -9,6 +9,8 @@ import game.actions.SellAction;
 import game.sellables.Sellable;
 import game.actions.AttackAction;
 
+import static game.Status.CAN_SELL_TO;
+
 /**
  * Class representing a MetalPipe weapon item.
  * Created by:
@@ -38,7 +40,9 @@ public class MetalPipe extends WeaponItem implements Sellable {
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actionList = new ActionList();
         actionList.add(new AttackAction(otherActor, location.toString(), this));
-        actionList.add(new SellAction(this));
+        if (otherActor.hasCapability(CAN_SELL_TO)){
+            actionList.add(new SellAction(this));
+        }
         return actionList;
     }
 

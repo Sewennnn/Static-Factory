@@ -11,6 +11,7 @@ import game.sellables.Sellable;
 import game.utilities.Utility;
 
 
+import static game.Status.CAN_SELL_TO;
 import static game.utilities.Utility.generateRandomInt;
 
 /**
@@ -93,13 +94,15 @@ public class ToiletPaperRoll extends Item implements PrintableItem, Sellable {
 
     /**
      * ActionList of Actions that can be performed on the toilet paper roll
-     * @param owner the actor that owns the item
+     * @param otherActor the actor that owns the item
      * @return ActionList of Actions that can be performed on the toilet paper roll
      */
     @Override
-    public ActionList allowableActions(Actor owner, Location location) {
+    public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actionList = new ActionList();
-        actionList.add(new SellAction(this));
+        if (otherActor.hasCapability(CAN_SELL_TO)){
+            actionList.add(new SellAction(this));
+        }
         return actionList;
     }
 

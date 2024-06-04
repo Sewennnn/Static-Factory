@@ -9,6 +9,8 @@ import game.actions.SellAction;
 import game.sellables.Sellable;
 import game.utilities.Utility;
 
+import static game.Status.CAN_SELL_TO;
+
 
 /**
  * Class representing a MetalSheet item.
@@ -30,13 +32,15 @@ public class MetalSheet extends Item implements Sellable {
 
     /**
      * ActionList of Actions that can be performed on the metal sheet
-     * @param owner the actor that owns the item
+     * @param otherActor the actor that owns the item
      * @return ActionList of Actions that can be performed on the metal sheet
      */
     @Override
-    public ActionList allowableActions(Actor owner, Location location) {
+    public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actionList = new ActionList();
-        actionList.add(new SellAction(this));
+        if (otherActor.hasCapability(CAN_SELL_TO)){
+            actionList.add(new SellAction(this));
+        }
         return actionList;
     }
 
