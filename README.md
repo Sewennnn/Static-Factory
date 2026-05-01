@@ -1,5 +1,77 @@
-# FIT2099 Assignment (Semester 1, 2024)
-# Static Factory
+🎮 Static Factory – Object-Oriented Game System
 
-# Git contribution log
-https://docs.google.com/spreadsheets/d/1JNQnpBS_O_k7VKwnlO32JIGvG_wR_d4t79ANPHGxIGI/edit#gid=1582995291
+A modular, extensible Java-based game system built using object-oriented design principles. This project focuses on designing scalable game mechanics, implementing reusable components, and applying clean architecture practices to support future feature expansion.
+
+🚀 Overview
+
+Static Factory is a text-based rogue-like game where the player navigates an environment, collects resources, interacts with dynamic entities, and survives against hostile creatures.
+
+The system is designed with a strong emphasis on:
+- Object-Oriented Design (OOP)
+- Extensibility and maintainability
+- Separation of concerns
+- Behaviour-driven architecture
+
+⚙️ Tech Stack
+- Java – Core implementation
+- OOP Principles – Abstraction, inheritance, polymorphism
+- UML – Class diagrams & design modelling
+- Git – Version control
+
+🧩 Core Features
+
+📦 Inventory & Resource System
+- Dynamic item system supporting pickup, drop, and storage
+- Handles multiple item types (scraps, consumables, weapons)
+- Designed for easy extension of new item behaviours
+
+  
+🌱 Event-Driven Environment
+- Time-based entity lifecycle (e.g. plant growth stages)
+- Probabilistic spawning of items within the environment
+- Encapsulated logic for environment updates per game tick
+
+  
+🤖 Behaviour-Based AI System
+- Modular AI behaviours (e.g. wandering, attacking)
+- Context-aware enemy interactions based on proximity
+- Easily extendable for new enemy types and behaviours
+
+  
+⚔️ Combat & Interaction System
+- Multiple interaction modes (weapon-based and unarmed combat)
+- Accuracy-based damage system
+- Consumables affecting player state (e.g. health restoration)
+
+  
+🏗️ System Design Highlights
+- Applied SOLID principles to ensure modular and maintainable architecture
+- Leveraged polymorphism to eliminate rigid conditional logic
+- Designed extensible entity and behaviour systems to support future features
+- Reduced coupling between components through clear responsibility separation
+- Avoided common design issues (e.g. excessive instanceof, tight coupling)
+
+
+📁 Project Structure
+```
+```
+
+
+▶️ Running the Project
+```
+Run the Application class using IntelliJ IDEA or any Java IDE
+```
+- Terminal-based interface
+- No additional setup required beyond Java environment
+
+
+💡 Key Engineering Takeaways
+- Designed a scalable system architecture supporting incremental feature expansion
+- Translated UML designs into production-level code structure
+- Built reusable and modular components using clean OOP practices
+- Improved ability to design systems that balance flexibility and simplicity
+
+  
+📌 Note
+
+This project was developed as part of a software engineering course, with a focus on applying industry-relevant design principles to a medium-scale system.
