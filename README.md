@@ -54,6 +54,65 @@ The system is designed with a strong emphasis on:
 
 📁 Project Structure
 ```
+FIT2099_A2r/
+│
+├── docs/                         # Design documents and diagrams
+│   └── design/
+│       ├── assignment1/
+│       ├── assignment2/
+│       ├── assignment3/
+│       ├── AttackAction.png
+│       ├── engine.png
+│       └── game.png
+│
+├── src/                          # Source code
+│   └── edu.monash.fit2099/
+│       ├── demo/                 # Demo implementations
+│       │   ├── conwayslife/
+│       │   └── mars/
+│       │       ├── actions/
+│       │       ├── actors/
+│       │       ├── behaviours/
+│       │       ├── grounds/
+│       │       ├── items/
+│       │       ├── Application.java
+│       │       └── DemoCapabilities.java
+│       │
+│       ├── engine/               # Core game engine
+│       │   ├── actions/
+│       │   ├── actors/
+│       │   │   ├── attributes/
+│       │   │   ├── Actor.java
+│       │   │   ├── ActorLocationsIterator.java
+│       │   │   ├── Behaviour.java
+│       │   │   └── Wallet.java
+│       │   ├── capabilities/
+│       │   ├── displays/
+│       │   ├── items/
+│       │   ├── positions/
+│       │   ├── weapons/
+│       │   └── GameEntity.java
+│       │
+│       └── game/                 # Game-specific logic
+│           ├── actions/
+│           ├── behaviours/
+│           ├── enemies/
+│           ├── grounds/
+│           ├── items/
+│           ├── monologues/
+│           ├── sellables/
+│           ├── utilities/
+│           ├── Ability.java
+│           ├── Application.java
+│           ├── Humanoid.java
+│           ├── Player.java
+│           └── Status.java
+│
+├── out/                          # Compiled output files
+├── .gitignore
+├── README.md
+└── FIT2099_A2r.iml
+
 ```
 
 
